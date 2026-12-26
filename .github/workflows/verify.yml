@@ -1,4 +1,4 @@
-name: Verify the 499-gon in Lean
+name: Replay the 499-gon from an empty kernel environment
 on:
   workflow_dispatch:
 
@@ -25,6 +25,10 @@ jobs:
           git checkout --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git rev-parse HEAD
+          baseline=170c91f5e2fe5269b9a7e3e8f865064dc2261a9d
+          git fetch --no-tags --depth=1 origin "$baseline"
+          test "$(git diff --name-only "$baseline" HEAD)" = .github/workflows/verify.yml
+          echo "All proof, certificate and package files identical to $baseline"
           df -h .
       - name: Check source graph, regenerate data and test invalid certificates
         run: |
@@ -67,8 +71,15 @@ jobs:
           set -euo pipefail
           ulimit -s 131072
           lake env python3 -I -S -B tools/verify.py --audit
-      - name: Replay every local module with the official kernel
+      - name: Replay both proof entry points and their imports from scratch
         run: |
           set -euo pipefail
           ulimit -s 131072
-          lake env python3 -I -S -B tools/verify.py --replay
+          export LEAN_NUM_THREADS=1
+          printf '%s\n' 'module' 'public import Solution' 'public import LebesgueCover.Audit' \
+            '#check Solution.lebesgue_499' '#check C13b.polygon499_full' \
+            '#check C13b.lebesgue_499_euclidean' > Complete499.lean
+          lake env lean -j1 -s65536 -DwarningAsError=true -o .lake/build/lib/lean/Complete499.olean Complete499.lean
+          /usr/bin/time -v lake env leanchecker -v --fresh Complete499 | tee "$RUNNER_TEMP/replay.log"
+          grep -Fx 'replaying Complete499 with --fresh' "$RUNNER_TEMP/replay.log"
+          echo 'PASS: leanchecker --fresh on both entry points including transitive imports'
