@@ -56,3 +56,5 @@ public import LebesgueCover.Checks499
 #check C13b.polygon499_ncard
 #print axioms C13b.polygon499_extremePoints
 #print axioms C13b.polygon499_ncard
+#check C13b.polygon499_full
+#print axioms C13b.polygon499_full

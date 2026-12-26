@@ -80,7 +80,7 @@ def download(todo):
 
 
 def audit(todo):
-    expected = {"Solution.lebesgue_499", "Solution.lebesgue_499_pairwise",
+    expected = {"C13b.polygon499_full", "Solution.lebesgue_499", "Solution.lebesgue_499_pairwise",
                 "C13b.lebesgue_499_from_definition", "C13b.polygon499_raw",
                 "C13b.lebesgue_499_real", "C13b.ZG.universal_cover_499", "C13b.volume_499_lt",
                 "C13b.lebesgue_499_euclidean","C13b.polygon499_ncard","C13b.polygon499_extremePoints",

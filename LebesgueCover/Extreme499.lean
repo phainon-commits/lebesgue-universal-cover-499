@@ -14,6 +14,9 @@ both inequalities and must therefore equal the vertex.
 
 @[expose] public section
 
+open MeasureTheory
+open scoped ENNReal
+
 namespace C13b
 
 set_option maxHeartbeats 1200000
@@ -82,5 +85,22 @@ theorem polygon499_ncard :
     ((exactPolySet planes499).extremePoints ℝ).ncard = 499 := by
   rw [polygon499_extremePoints, Set.ncard_range_of_injective vertexAt499_injective]
   simp
+
+/-- The original integer list, its extreme points, the universal property and
+the exact area in one statement. -/
+theorem polygon499_full :
+    let K := convexHull ℝ (point499 '' {v | v ∈ vertices499})
+    K = exactPolySet planes499 ∧ vertices499.length = 499 ∧
+    (K.extremePoints ℝ).ncard = 499 ∧ IsCompact K ∧ Convex ℝ K ∧
+    (∀ S : Set ℂ, Metric.ediam S ≤ 1 → ∃ g : ℂ ≃ᵢ ℂ, g '' S ⊆ K) ∧
+    volume K = ENNReal.ofReal (1688161979569082894672789 / 2000000000000000000000000 : ℝ) ∧
+    volume K < ENNReal.ofReal (0.84408099 : ℝ) := by
+  have hc : IsCompact (exactPolySet planes499) := by
+    rw [hull499_eq]
+    exact (vertices499.finite_toSet.image point499).isCompact_convexHull ℝ
+  dsimp only
+  rw [← hull499_eq]
+  exact ⟨rfl,vertices499_length,polygon499_ncard,hc,polygon499_ediam.1,
+    polygon499_ediam.2.1,area499_exact,polygon499_ediam.2.2⟩
 
 end C13b
