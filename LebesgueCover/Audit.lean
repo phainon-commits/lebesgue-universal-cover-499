@@ -1,6 +1,7 @@
 module
 
 public import LebesgueCover.Euclidean499
+public import LebesgueCover.Extreme499
 public import LebesgueCover.Checks499
 
 #print C13b.HasUnitDiameter
@@ -52,3 +53,6 @@ public import LebesgueCover.Checks499
 #check C13b.lebesgue_499_euclidean
 #print axioms C13b.polygon499_euclidean
 #print axioms C13b.lebesgue_499_euclidean
+#check C13b.polygon499_ncard
+#print axioms C13b.polygon499_extremePoints
+#print axioms C13b.polygon499_ncard

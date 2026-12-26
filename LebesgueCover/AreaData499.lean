@@ -34,27 +34,77 @@ private abbrev onEdges499 (f : (Int × Int) → (Int × Int) → Int) : List Int
 
 private lemma onEdges499_eq (f : (Int × Int) → (Int × Int) → Int) :
     onEdges499 f = List.ofFn fun i => f (gridAt499 i) (gridAt499 (next499 i)) := by
+  unfold onEdges499
   apply List.ext_getElem
-  · rw [onEdges499,List.length_zipWith,vertices499_length,shifted499_length,min_self,List.length_ofFn]
+  · rw [List.length_zipWith,vertices499_length,shifted499_length,min_self,List.length_ofFn]
   · intro i _ hiLen
     have hi := hiLen
     rw [List.length_ofFn] at hi
-    rw [onEdges499,List.getElem_zipWith,List.getElem_ofFn]
+    rw [List.getElem_zipWith,List.getElem_ofFn]
     exact congrArg (f (gridAt499 ⟨i,hi⟩)) (shifted499_at ⟨i,hi⟩)
 
 private def label (x y : Int × Int) :=
   (y.2 - x.2) * gridDen499 * gridDen499 / detGrid499 x y
 
+/-- Structural recursion keeps the permutation check reducible in the kernel.
+Even if a limit is too small, it preserves every entry. The subsequent
+strict increase check certifies the result actually used. -/
+private def mergeSteps : Nat → List Int → List Int → List Int
+  | 0, xs, ys => xs ++ ys
+  | _ + 1, [], ys => ys
+  | _ + 1, x :: xs, [] => x :: xs
+  | n + 1, x :: xs, y :: ys =>
+    if x ≤ y then x :: mergeSteps n xs (y :: ys)
+    else y :: mergeSteps n (x :: xs) ys
+
+private lemma mergeSteps_perm (n : Nat) (xs ys : List Int) :
+    (mergeSteps n xs ys).Perm (xs ++ ys) := by
+  induction n generalizing xs ys with
+  | zero => exact List.Perm.refl _
+  | succ n ih =>
+    cases xs with
+    | nil => simp [mergeSteps]
+    | cons x xs =>
+      cases ys with
+      | nil => simp [mergeSteps]
+      | cons y ys =>
+        rw [mergeSteps]
+        split
+        · exact (ih xs (y :: ys)).cons x
+        · exact ((ih (x :: xs) ys).cons y).trans List.perm_middle.symm
+
+private def sortSteps : Nat → List Int → List Int
+  | 0, xs => xs
+  | n + 1, xs =>
+    let k := xs.length / 2
+    mergeSteps xs.length (sortSteps n (xs.take k)) (sortSteps n (xs.drop k))
+
+private lemma sortSteps_perm (n : Nat) (xs : List Int) : (sortSteps n xs).Perm xs := by
+  induction n generalizing xs with
+  | zero => exact List.Perm.refl _
+  | succ n ih =>
+    rw [sortSteps]
+    let k := xs.length / 2
+    refine (mergeSteps_perm _ _ _).trans ?_
+    refine ((ih (xs.take k)).append (ih (xs.drop k))).trans ?_
+    rw [List.take_append_drop]
+
+private def incFrom : Int → List Int → Bool
+  | _, [] => true
+  | a, b :: l => decide (a < b) && incFrom b l
+
 private def increasing : List Int → Bool
   | [] => true
-  | [_] => true
-  | a :: b :: l => decide (a < b) && increasing (b :: l)
+  | a :: l => incFrom a l
+
+private lemma increasing_step (a b : Int) (l : List Int) :
+    increasing (a :: b :: l) = (decide (a < b) && increasing (b :: l)) := rfl
 
 private lemma increasing_sound : ∀ l : List Int, increasing l = true → l.Pairwise (· < ·)
   | [], _ => List.Pairwise.nil
   | [_], _ => by simp
   | a :: b :: l, h => by
-    rw [increasing, Bool.and_eq_true, decide_eq_true_eq] at h
+    rw [increasing_step, Bool.and_eq_true, decide_eq_true_eq] at h
     have ht := increasing_sound (b :: l) h.2
     refine List.pairwise_cons.mpr ⟨?_,ht⟩
     intro x hx
@@ -62,9 +112,9 @@ private lemma increasing_sound : ∀ l : List Int, increasing l = true → l.Pai
     · exact h.1
     · exact h.1.trans ((List.pairwise_cons.mp ht).1 x hx)
 
-private lemma nodup_of_sorted (l : List Int) (h : increasing l.mergeSort = true) : l.Nodup := by
+private lemma nodup_of_sorted (l : List Int) (h : increasing (sortSteps 9 l) = true) : l.Nodup := by
   have hs := increasing_sound _ h
-  apply (List.mergeSort_perm l (fun a b => decide (a ≤ b))).nodup_iff.mp
+  apply (sortSteps_perm 9 l).nodup_iff.mp
   exact hs.imp (fun hlt => ne_of_lt hlt)
 
 theorem areaSum499 : (List.ofFn areaTerm499).sum = 1688161979569082894672789 := by
@@ -123,7 +173,6 @@ lemma normalLabel499_eq (i : Fin 499) :
     simp only [normal499, fanNormal, exact_det499]
     simp only [vertexAt499, point499, t, Int.cast_sub, Int.cast_mul]
     field_simp [hdet.ne', hg.ne']
-    <;> ring
   rw [hr, Int.floor_div_cast_of_nonneg hz.le, Int.floor_intCast]
   rfl
 
