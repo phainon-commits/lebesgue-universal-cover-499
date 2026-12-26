@@ -1,0 +1,111 @@
+module
+
+public import LebesgueCover.Hull499Geometry
+public import LebesgueCover.FanArea
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Data.List.FinRange
+
+/-!
+## Linear and near-linear checks for the exact area of the rational 499-gon
+-/
+
+@[expose] public section
+
+open MeasureTheory
+open scoped ENNReal
+
+namespace C13b
+
+set_option maxHeartbeats 10000000
+set_option maxRecDepth 8000
+
+def detGrid499 (a b : Int × Int) : Int := a.1 * b.2 - a.2 * b.1
+
+def areaTerm499 (i : Fin 499) : Int :=
+  detGrid499 (gridAt499 i) (gridAt499 (next499 i))
+
+/-- An integer label obtained by rounding the first normalized coordinate down. -/
+def normalLabel499 (i : Fin 499) : Int :=
+  ((gridAt499 (next499 i)).2 - (gridAt499 i).2) * gridDen499 * gridDen499 / areaTerm499 i
+
+private def onEdges499 (f : (Int × Int) → (Int × Int) → Int) : List Int :=
+  List.zipWith f vertices499 shifted499
+
+private lemma onEdges499_eq (f : (Int × Int) → (Int × Int) → Int) :
+    onEdges499 f = List.ofFn fun i => f (gridAt499 i) (gridAt499 (next499 i)) := by
+  apply List.ext_getElem
+  · rw [onEdges499,List.length_zipWith,vertices499_length,shifted499_length,min_self,List.length_ofFn]
+  · intro i _ hiLen
+    have hi := hiLen
+    rw [List.length_ofFn] at hi
+    rw [onEdges499,List.getElem_zipWith,List.getElem_ofFn]
+    exact congrArg (f (gridAt499 ⟨i,hi⟩)) (shifted499_at ⟨i,hi⟩)
+
+private def label (x y : Int × Int) :=
+  (y.2 - x.2) * gridDen499 * gridDen499 / detGrid499 x y
+
+private def increasing : List Int → Bool
+  | [] => true
+  | [_] => true
+  | a :: b :: l => decide (a < b) && increasing (b :: l)
+
+private lemma increasing_sound : ∀ l : List Int, increasing l = true → l.Pairwise (· < ·)
+  | [], _ => List.Pairwise.nil
+  | [_], _ => by simp
+  | a :: b :: l, h => by
+    rw [increasing, Bool.and_eq_true, decide_eq_true_eq] at h
+    have ht := increasing_sound (b :: l) h.2
+    refine List.pairwise_cons.mpr ⟨?_,ht⟩
+    intro x hx
+    rcases List.mem_cons.mp hx with rfl|hx
+    · exact h.1
+    · exact h.1.trans ((List.pairwise_cons.mp ht).1 x hx)
+
+private lemma nodup_of_sorted (l : List Int) (h : increasing l.mergeSort = true) : l.Nodup := by
+  have hs := increasing_sound _ h
+  apply (List.mergeSort_perm l (fun a b => decide (a ≤ b))).nodup_iff.mp
+  exact hs.imp (fun hlt => ne_of_lt hlt)
+
+theorem areaSum499 : (List.ofFn areaTerm499).sum = 1688161979569082894672789 := by
+  have h : (onEdges499 detGrid499).sum = 1688161979569082894672789 := by decide +kernel
+  rw [onEdges499_eq] at h
+  exact h
+
+theorem normalLabels499_nodup : (List.ofFn normalLabel499).Nodup := by
+  have h : (onEdges499 label).Nodup := nodup_of_sorted (onEdges499 label) (by decide +kernel)
+  rw [onEdges499_eq] at h
+  exact h
+
+lemma exact_det499 (i : Fin 499) :
+    cross2 (vertexAt499 i) (vertexAt499 (next499 i)) =
+      (areaTerm499 i : ℝ) / ((gridDen499 : ℝ) * (gridDen499 : ℝ)) := by
+  simp only [vertexAt499, point499, cross2_apply, areaTerm499, detGrid499, div_mul_div_comm,
+    Int.cast_sub, Int.cast_mul, ← sub_div]
+
+noncomputable def normal499 (i : Fin 499) : Plane :=
+  fanNormal (vertexAt499 i) (vertexAt499 (next499 i))
+
+lemma normalLabel499_eq (i : Fin 499) :
+    ⌊(normal499 i).re * (gridDen499 : ℝ)⌋ = normalLabel499 i := by
+  have hg : (0 : ℝ) < (gridDen499 : ℝ) := by norm_num [gridDen499]
+  have hd := crossPos499 i
+  rw [exact_det499] at hd
+  have hdet : (0 : ℝ) < areaTerm499 i :=
+    (div_pos_iff_of_pos_right (mul_pos hg hg)).mp hd
+  have hz : (0 : ℤ) < areaTerm499 i := by exact_mod_cast hdet
+  let t := ((gridAt499 (next499 i)).2 - (gridAt499 i).2) * gridDen499 * gridDen499
+  have hr : (normal499 i).re * (gridDen499 : ℝ) = (t : ℝ) / (areaTerm499 i : ℝ) := by
+    simp only [normal499, fanNormal, exact_det499]
+    simp only [vertexAt499, point499, t, Int.cast_sub, Int.cast_mul]
+    field_simp [hdet.ne', hg.ne']
+    <;> ring
+  rw [hr, Int.floor_div_cast_of_nonneg hz.le, Int.floor_intCast]
+  rfl
+
+theorem normal499_injective : Function.Injective normal499 := by
+  intro i j he
+  apply (List.nodup_ofFn.mp normalLabels499_nodup)
+  rw [← normalLabel499_eq, ← normalLabel499_eq, he]
+
+end C13b

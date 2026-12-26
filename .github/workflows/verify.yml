@@ -51,6 +51,11 @@ jobs:
           python3 -I -S -B tools/verify.py --cache
           git diff --exit-code -- lake-manifest.json
           df -h .
+      - name: Check the exact area and hull certificates
+        run: |
+          set -euo pipefail
+          ulimit -s 131072
+          lake build +LebesgueCover.ExactArea499:olean
       - name: Build the whole project from source
         run: |
           set -euo pipefail
