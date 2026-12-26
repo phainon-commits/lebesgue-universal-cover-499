@@ -1,6 +1,6 @@
 module
 
-public import LebesgueCover.Witness499
+public import LebesgueCover.Euclidean499
 public import LebesgueCover.Checks499
 
 #print C13b.HasUnitDiameter
@@ -43,8 +43,12 @@ public import LebesgueCover.Checks499
 #print axioms C13b.volume_fan_eq
 #print axioms C13b.normal499_injective
 #print axioms C13b.areaSum499
+#print axioms C13b.vertexAt499_injective
 #print axioms C13b.area499_exact
 #print axioms C13b.area499_decimal
 #print axioms C13b.polygon499_edges
 #print axioms C13b.polygon499_vertices
 #print axioms C13b.lebesgue_499_sharp_witness
+#check C13b.lebesgue_499_euclidean
+#print axioms C13b.polygon499_euclidean
+#print axioms C13b.lebesgue_499_euclidean

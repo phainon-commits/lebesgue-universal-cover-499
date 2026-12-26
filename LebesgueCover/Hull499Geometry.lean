@@ -20,7 +20,7 @@ def next499 (i : Fin 499) : Fin 499 :=
 noncomputable def vertexAt499 (i : Fin 499) : Plane :=
   point499 (gridAt499 i)
 
-def shifted499 : List (Int × Int) :=
+abbrev shifted499 : List (Int × Int) :=
   vertices499.tail ++ [vertices499.headD (0, 0)]
 
 theorem shifted499_length : shifted499.length = 499 := by

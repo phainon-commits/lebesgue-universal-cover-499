@@ -29,7 +29,7 @@ def areaTerm499 (i : Fin 499) : Int :=
 def normalLabel499 (i : Fin 499) : Int :=
   ((gridAt499 (next499 i)).2 - (gridAt499 i).2) * gridDen499 * gridDen499 / areaTerm499 i
 
-private def onEdges499 (f : (Int × Int) → (Int × Int) → Int) : List Int :=
+private abbrev onEdges499 (f : (Int × Int) → (Int × Int) → Int) : List Int :=
   List.zipWith f vertices499 shifted499
 
 private lemma onEdges499_eq (f : (Int × Int) → (Int × Int) → Int) :
@@ -76,6 +76,30 @@ theorem normalLabels499_nodup : (List.ofFn normalLabel499).Nodup := by
   have h : (onEdges499 label).Nodup := nodup_of_sorted (onEdges499 label) (by decide +kernel)
   rw [onEdges499_eq] at h
   exact h
+
+/-- The sums of the two integer coordinates distinguish the 499 vertices. -/
+theorem gridAt499_injective : Function.Injective gridAt499 := by
+  have h : (onEdges499 (fun x _ => x.1 + x.2)).Nodup :=
+    nodup_of_sorted _ (by decide +kernel)
+  rw [onEdges499_eq] at h
+  intro i j he
+  apply List.nodup_ofFn.mp h
+  change (gridAt499 i).1 + (gridAt499 i).2 = (gridAt499 j).1 + (gridAt499 j).2
+  rw [he]
+
+theorem vertexAt499_injective : Function.Injective vertexAt499 := by
+  intro i j he
+  have hg : (gridDen499 : ℝ) ≠ 0 := by norm_num [gridDen499]
+  apply gridAt499_injective
+  apply Prod.ext
+  · have h := congrArg Complex.re he
+    change ((gridAt499 i).1 : ℝ) / (gridDen499 : ℝ) =
+      ((gridAt499 j).1 : ℝ) / (gridDen499 : ℝ) at h
+    exact_mod_cast (div_left_inj' hg).mp h
+  · have h := congrArg Complex.im he
+    change ((gridAt499 i).2 : ℝ) / (gridDen499 : ℝ) =
+      ((gridAt499 j).2 : ℝ) / (gridDen499 : ℝ) at h
+    exact_mod_cast (div_left_inj' hg).mp h
 
 lemma exact_det499 (i : Fin 499) :
     cross2 (vertexAt499 i) (vertexAt499 (next499 i)) =
