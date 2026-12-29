@@ -1,6 +1,6 @@
 name = "lebesgue499"
 version = "1.0.0"
-defaultTargets = ["LebesgueCover", "Solution"]
+defaultTargets = ["LebesgueCover", "Solution", "Extension4854"]
 moreLeanArgs = ["-s65536"]
 
 [[require]]
@@ -15,3 +15,7 @@ globs = ["LebesgueCover.+"]
 [[lean_lib]]
 name = "Solution"
 roots = ["Solution"]
+
+[[lean_lib]]
+name = "Extension4854"
+globs = ["Extension4854.+"]

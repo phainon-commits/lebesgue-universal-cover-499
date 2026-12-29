@@ -15,6 +15,7 @@ def fail(message):
 
 def sources():
     files = sorted((ROOT / "LebesgueCover").glob("*.lean")) + [ROOT / "Solution.lean"]
+    files += sorted((ROOT / "Extension4854").glob("*.lean"))
     paths = {".".join(p.relative_to(ROOT).with_suffix("").parts): p for p in files}
     graph = {}
     for name, p in paths.items():
@@ -31,7 +32,8 @@ def sources():
         if name in stack: fail("Cycle at " + name)
         for dep in graph[name]: visit(dep, stack + [name])
         order.append(name)
-    for name in ("Solution","LebesgueCover.Audit"):
+    for name in ("Solution","LebesgueCover.Audit",
+                 "Extension4854.UAudit","Extension4854.UAuditContact82"):
         visit(name, [])
     if set(paths) != set(order): fail("Unreachable source files: " + str(set(paths)-set(order)))
     return [(n, paths[n], graph[n]) for n in order]
@@ -87,6 +89,31 @@ def audit(todo):
                 "C13b.hull499_eq", "C13b.area499_exact", "C13b.polygon499_vertices",
                 "C13b.polygon499_edges", "C13b.lebesgue_499_sharp_witness",
                 "C13b.ZG.reject_multiplier", "C13b.ZG.reject_offset", "C13b.ZG.reject_reversal"}
+    expected.update({
+        "C13b.UCheck.count4854",
+        "C13b.UCheck.area4854",
+        "C13b.UCheck.planes4854_ready",
+        "C13b.exactPoly_volume_lt_fraction",
+        "C13b.ZG.Fine.place_balanced",
+        "C13b.ZG.Fine.universal_cover",
+        "C13b.certified_list_universal",
+        "C13b.closedCertified",
+        "C13b.universal_cover_4854",
+        "C13b.volume_4854_lt",
+        "C13b.polygon4854_raw",
+        "C13b.polygon4854_ediam",
+        "C13b.polygon4854_euclidean",
+        "C13b.lebesgue_4854_lt",
+        "C13b.lebesgue_4854_from_definition",
+        "C13b.lebesgue_4854_real",
+        "C13b.lebesgue_4854_euclidean",
+        "Solution4854.lebesgue_4854",
+        "Solution4854.lebesgue_4854_pairwise",
+        "C13b.Contact82.width_eq",
+        "C13b.Contact82.support_cut",
+        "C13b.Contact82.cut_universal",
+        "C13b.Contact82.cut_convex_universal",
+    })
     seen = {}
     for _, p, _ in todo:
         source = p.read_text("utf8")
