@@ -22,7 +22,7 @@ theorem certified_list_universal {ps : List ExactPlane} (h : UCheck.Ready ps) :
 theorem closedCertified (ps : List ExactPlane) : IsClosed (exactPolySet ps) := by
   have e : exactPolySet ps = ⋂ p ∈ ps, exactPlaneSet p := by
     ext x
-    simp only [exactPolySet, Set.mem_setOf_eq, Set.mem_iInter]
+    simp only [exactPolySet, Set.mem_ofPred_eq, Set.mem_iInter]
   rw [e]
   refine isClosed_iInter fun p => isClosed_iInter fun _ => ?_
   have h : Continuous (fun z : Plane => dot2 (planeVec p) z) :=

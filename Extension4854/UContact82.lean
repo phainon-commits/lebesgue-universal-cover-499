@@ -21,7 +21,8 @@ theorem width_eq {M : Set Plane} (hM : IsOrbiform M) (v : Plane) :
     rw [norm_smul, Real.norm_of_nonneg hp, inv_mul_cancel₀ hn]
   have hw := hM.constant_width he
   rw [← smul_neg, hM.supportFn_smul hp, hM.supportFn_smul hp, ← mul_add] at hw
-  exact ((inv_mul_eq_iff₀ hn).mp hw).trans (mul_one _)
+  have h := congrArg (fun x : ℝ => ‖v‖ * x) hw
+  simpa only [← mul_assoc, mul_inv_cancel₀ hn, one_mul, mul_one] using h
 
 /-- Combining two half-planes using the opposite contact in direction t. -/
 theorem support_cut {M : Set Plane} (hM : IsOrbiform M)
