@@ -1,0 +1,3 @@
+# Preserve byte-exact SHA-256 input pins, including historical line endings.
+* -text
+**/* -text

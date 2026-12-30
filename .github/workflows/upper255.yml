@@ -1,0 +1,41 @@
+name: Verify corrected upper bounds
+on:
+  push:
+    branches:
+      - verify-upper-255-20261230
+    paths:
+      - 'Upper255/**'
+      - '.github/workflows/upper255.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        section: [fixed, adaptive, compact, dense]
+    steps:
+      - name: Check out this public commit and validate byte pins
+        run: |
+          set -euo pipefail
+          git init -q .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          cd Upper255
+          sha256sum --strict --check MANIFEST.sha256
+      - name: Verify the fixed mathematical certificates
+        env:
+          SECTION: ${{ matrix.section }}
+        run: |
+          set -euo pipefail
+          cd Upper255
+          python3 --version
+          python3 -B -I -S -W error -X utf8 -u verify.py "$SECTION"
+          git diff --exit-code -- .
