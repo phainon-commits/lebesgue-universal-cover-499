@@ -74,6 +74,81 @@ def fixed():
     need(seen==set(GOLD)-{'table186','table187','table188'},'incomplete fixed ledger')
     print('FIXED PASS',len(seen),'reference reports')
 
+def parents():
+    book=json.loads((ROOT/'parents.json').read_bytes())
+    runs={}
+    for folder,key,count,neg in [(P,'origin191',187,5),(L,'exact171',17,8),
+            (L,'chord171',126,8),(L,'switch171b',55,17),(R,'chord_last',19,9),
+            (P,'cone158',76,15),(P,'turn159',147,23)]:
+        t=call(folder,key,expected=False)
+        need(t['status']=='PASS' and len(t['rejected'])==neg and
+             digest(t)==book[key],'report '+key)
+        if folder==L:
+            need(t==json.loads((folder/(key+'.json')).read_bytes()),'saved report')
+            need(t['fields']==count,'fields')
+        elif key=='origin191':
+            need(t['endpoint_count']==len(t['endpoints'])==count,'endpoint count')
+        else:
+            need(len(t['checks'])==count,'checks')
+        runs[key]=t
+    need(set(book)==set(runs),'parent coverage')
+    o,x,i,w,l,c,r=(runs[k] for k in
+            'origin191 exact171 chord171 switch171b chord_last cone158 turn159'.split())
+    def pair(x):
+        a,b=map(Q,x)
+        need(a<=b,'interval')
+        return a,b
+    def contains(big,small):
+        a,b=pair(big)
+        c,d=pair(small)
+        return a<=c<=d<=b
+    def gt(x,y):return pair(x)[0]>Q(y)
+    def lt(x,y):return pair(x)[1]<Q(y)
+    need(o['scale']==10**37 and o['cells']==64 and len(o['actions'])==12 and
+         o['signs']['patterns']==729 and gt(o['projection'],'.00654915') and
+         gt(o['endpoints']['dual val(R)'],'.0000248') and
+         gt(o['chord_length'],'.04131') and lt(o['chord_length'],'.04132') and
+         min(o['minima'].values())>0 and
+         all(10**6*b<o['scale'] and 10**5*d<o['scale'] for b,d in o['contraction']),
+         'origin')
+    a,b0,c0,old,span,delta=o['inputs']
+    F=x['full']['values']
+    need(all(contains(t,a) for t in (w['a'],i['a'],l['checks']['a'])) and
+         contains(a,[x['a']]*2) and
+         all(contains(t,F['E']) for t in (i['inset'],w['inset'],span)) and
+         contains(w['H'],F['H']) and contains(w['short_half'],F['z']) and
+         contains(w['gamma_half'],F['gt']) and contains(i['half_tangent'],F['gt']),
+         'reflection parameters')
+    need(all(lt(F['row '+str(j)],'1e-5') and lt(F['offset '+str(j)],'1e-25')
+             for j in range(3)) and w['cells']==36,'root proof')
+    need(gt(i['full']['values']['projection'],'.0064202209') and
+         gt(i['full']['values']['half_turn'],'.0003009'),'return angle')
+    need(contains(['.000279','.0004'],F['E']) and lt(l['checks']['chord_y'],'-.00992')
+         and all(gt(l['checks'][k],v) for k,v in {
+        's0':'.109','F_slope':'.123','chord_x':'.00044','left_cone':'.00036',
+        'right_cone':'.00453','T_tangent':'.0165','outside':'.00010','U_rate':'.942',
+        'U_min':'.00370665','T_min':'.00801364'}.items()),'chord')
+    need(pair(c['root'])==pair(r['depth']) and pair(r['slope'])==(Q('.005746'),)*2
+         and all(gt(c['checks'][k],v) for k,v in
+                 {'left sign':'1.66e-31','right sign':'9.44e-29','speed':'.945'}.items())
+         and all(gt(r['checks'][k],v) for k,v in
+                 {'low endpoint':'1.51e-9','low tilt':'1.12e-9','C short':'.00003213',
+                  'terminal F':'.00000159','terminal b lower':'.09494',
+                  'terminal tilt combined':'.55327'}.items()),'extra support')
+    sys.path.insert(0,str(ROOT))
+    import supports as dual
+    _,result=dual.solve()
+    def box(x):return [Q(t,dual.S) for t in x]
+    need(dual.A==Q(x['a']) and dual.E0==Q(x['center'][0]) and
+         pair(x['radius'])==(Q('1e-23'),)*2 and dual.DLO==pair(c['root'])[0] and
+         all(contains(ref,box(got)) for ref,got in
+             zip([b0,c0,*o['n']],result['bounds']+result['normal'],strict=True)),
+         'independent top and support inputs')
+    print('PROOF_INPUTS',json.dumps(dict(b=b0,c=c0,phase=delta,depth=r['depth'],
+            E=F['E'],projection=o['projection'],top=result,scale=dual.S),sort_keys=True))
+    print('PARENTS PASS',len(runs),'reports,',sum(len(t['rejected']) for t in runs.values()),
+          'negative controls')
+
 def adaptive():
     for n,(idx,_,_) in CASES.items():
         x=call(R,'adjust',n,expected=False)
@@ -104,13 +179,29 @@ def polygon(mode):
         need(chk['status']=='PASS' and chk['sha256']==doc['sha256'] and chk['count']==doc['count']
              and Q(chk['lo'],chk['unit'])<=Q(doc['upper'],doc['scale'])<Q(doc['limit'])
              and Q(doc['lower'],doc['scale'])<=Q(chk['hi'],chk['unit'])<Q(doc['limit']),'independent area')
+        if i==186:
+            count=41249 if dense else 499
+            goal=Q('.844075308908675') if dense else Q('.844075312349875')
+            pin=('6c9c489af4c8e6884d4c635d271afd6625f748fa4a476c4d1fe21529a5379f34' if dense else
+                 'cf6b4fb85c52d9182480982c4067defe603c1f5f6501790b3da1a667e68f21f2')
+            a=call(ROOT,'supports',name,expected=False)
+            need(a['status']=='PASS' and len(a['rejected'])==24 and
+                 a['count']==chk['count']==count and a['minimum']>0 and
+                 pin==chk['sha256']==a['sha256'] and a['families']==doc['labels'],'all supports')
+            bounds=[(chk['lo'],chk['hi'],chk['unit']),
+                    (doc['lower'],doc['upper'],doc['scale']),
+                    (*doc['determinant'],doc['unit'])]
+            need(max(Q(t,d) for t,_,d in bounds)<=min(Q(u,d) for _,u,d in bounds)
+                 and max(Q(u,d) for _,u,d in bounds)<goal,'joint strict area')
+            print('SUPPORTS',json.dumps(a,sort_keys=True),flush=True)
         print('CERTIFICATE',json.dumps(dict(main=doc,independent=chk),sort_keys=True),flush=True)
     print(mode.upper(),'PASS',indexes)
 
 if __name__=='__main__':
     need(len(sys.argv)==2 and sys.flags.isolated and sys.version_info>=(3,11),'usage or Python version')
     section=sys.argv[1]
-    if section=='fixed':fixed()
+    if section=='parents':parents()
+    elif section=='fixed':fixed()
     elif section=='adaptive':adaptive()
     elif section in ('compact','dense'):polygon(section)
     else:raise ValueError(section)
