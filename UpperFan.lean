@@ -41,7 +41,7 @@ theorem term_formula (u v : UpperArea.Vertex) (hu : 0 < u.z) (hv : 0 < v.z) :
   have h' : 0 < (v.z : ℝ) := by exact_mod_cast hv
   simp only [fanTerm, wedge, divisor, cross2_apply, point]
   push_cast
-  field_simp [h.ne', h'.ne'] <;> ring
+  field_simp [h.ne', h'.ne']
 
 theorem term_pos {u v : UpperArea.Vertex} {c : Int} (h : edgeCheck u v c = true) :
     0 < (fanTerm u v : ℝ) := by

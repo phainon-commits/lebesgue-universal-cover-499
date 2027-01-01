@@ -34,8 +34,10 @@ def audit : List Sample → Bool
   | p :: ps => row p (p :: ps) && audit ps
 
 theorem pair_symm {p q : Sample} (h : pair p q = true) : pair q p = true := by
-  simp only [pair, Nat.ble_eq] at h ⊢
-  linarith only [h]
+  unfold pair at h ⊢
+  rw [Nat.add_comm q.1 p.1, Nat.add_right_comm _ (q.2 * q.2) (p.2 * p.2),
+    Nat.mul_right_comm 2 q.2 p.2]
+  exact h
 
 theorem row_sound (p : Sample) (xs : List Sample) (h : row p xs = true) :
     ∀ q ∈ xs, pair p q = true := by

@@ -109,3 +109,29 @@ jobs:
           set -euo pipefail
           python3 -B -I -S -W error -X utf8 -u UpperReview/checkCompanion33.py --replay
           git diff --exit-code
+  lower-interface:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Fetch this commit without credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --depth=1 --no-tags origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+      - name: Cross-check trial coordinates, all 55 block headers and the historical receipt
+        run: |
+          set -euo pipefail
+          python3 -B -I -S -W error -X utf8 -u check_lower.py --package Lower850 --checked Lower850/history/checked-20270101T020802013917Z.json --header-only > "$RUNNER_TEMP/cross.json"
+          python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(d["aggregate"], len(d["negative"]), "controls")' "$RUNNER_TEMP/cross.json"
+          git diff --exit-code
+      - name: Build the checked arithmetic kernels, run cutoff proofs and controls
+        run: |
+          set -euo pipefail
+          python3 -B -I -S -W error -X utf8 -u tools/lower_smoke.py
+          git diff --exit-code

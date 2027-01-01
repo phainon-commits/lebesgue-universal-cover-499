@@ -1,0 +1,1 @@
+Negative control target 0.8391 rejected because cutoff area target not proved

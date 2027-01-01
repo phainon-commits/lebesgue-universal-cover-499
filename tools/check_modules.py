@@ -4,7 +4,7 @@ import sys, os, subprocess, re, hashlib
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import verify
-MODULES = ['LowerRoots', 'Lower838850', 'UpperPlacement', 'LowerTrials', 'UpperAreaBridge', 'UpperFan', 'UpperSubset', 'UpperBound218', 'UpperCertificate218', 'LowerGrid', 'LowerGrid06', 'LowerGrid07', 'LowerGrid08', 'LowerGrid09', 'LowerGrid10', 'LowerGrid11', 'LowerGrid12', 'LowerGrid13', 'LowerGrid14', 'LowerGrid15', 'LowerGrid16', 'LowerGrid17', 'LowerGrid18', 'LowerGrid19', 'LowerGrid20', 'LowerGrid21', 'LowerGrid22', 'LowerGrid23', 'LowerEvidence']
+MODULES = ['LowerRoots', 'Lower838850', 'UpperPlacement', 'LowerTrials', 'UpperAreaBridge', 'UpperFan', 'UpperSubset', 'UpperBound218', 'UpperCertificate218', 'LowerGrid', 'LowerGrid06', 'LowerGrid07', 'LowerGrid08', 'LowerGrid09', 'LowerGrid10', 'LowerGrid11', 'LowerGrid12', 'LowerGrid13', 'LowerGrid14', 'LowerGrid15', 'LowerGrid16', 'LowerGrid17', 'LowerGrid18', 'LowerGrid19', 'LowerGrid20', 'LowerGrid21', 'LowerGrid22', 'LowerGrid23', 'LowerEvidence', 'LowerDisks', 'LowerRegular', 'UpperAnchors', 'UpperFixed218']
 
 def check(v, msg):
     if not v: raise ValueError(msg)

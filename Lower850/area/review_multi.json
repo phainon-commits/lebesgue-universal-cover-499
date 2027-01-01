@@ -1,0 +1,199 @@
+{
+  "files": {
+    "engine.c": "27c475b4b2343092f06d7e11063e2bb01001d2a02b38a0a84024047542b9230f",
+    "core7.h": "84805d922f95256decb2006501c816e79c87b0f2e8e9b5f447e897c4d96f1f58",
+    "addcore.py": "ca850800df8787ef4519ea7f918486d9251a4b60b422c7d873937192531b546e",
+    "extra.c": "ddddaa8f1480caa8371bccff5517f591f005175ddcccedae3bd92caf956bb77f",
+    "multi.c": "ad143dc6dc1babafb06f9d12c9e22f5ae63dd9abfeaca56d64cdf998ea7c7f6c",
+    "multi.dll": "f1af19a84c64b4e39c61383e6e9da171f6a2093b5f82039cc9fbc379dd255487",
+    "offer.c": "9fefe61ba05a3a4e74c6450629f1adf697748a7a0cb48a52fa865865307c9188",
+    "offer.dll": "618edc181e84e96b05d9fe1e12b0e00245e70e346f28c40e8b6ba3d168baf282",
+    "augment.py": "5cf057e5a870e4ccae76634d3917a2638e7ba851a6afb2c69e54549bb29eff88",
+    "wide.py": "d246273de02261228b217348974100e905a27d2f86b13b0403fa57b468659d56",
+    "pass2/block-00.json": "77a8742e41a5f5fb7fccc78ba62675de752a30d33e4bfb200eeb195f780fadd4"
+  },
+  "exact_bounds": [
+    {
+      "case": "base only",
+      "bound": 36196863203358003,
+      "insertions": 0,
+      "wire_bytes": 15,
+      "factor_min": null,
+      "factor_max": null
+    },
+    {
+      "case": "neighboring and wrap bridges",
+      "bound": 36757128377724101,
+      "insertions": 2,
+      "wire_bytes": 21,
+      "factor_min": 1024,
+      "factor_max": 1024
+    },
+    {
+      "case": "same seventh sample in both sectors",
+      "bound": 36155560252199415,
+      "insertions": 2,
+      "wire_bytes": 21,
+      "factor_min": 2000,
+      "factor_max": 8344
+    },
+    {
+      "case": "fractional sector weights",
+      "bound": 36943999190498077,
+      "insertions": 3,
+      "wire_bytes": 28,
+      "factor_min": 1024,
+      "factor_max": 1459
+    },
+    {
+      "case": "signed largest column weight",
+      "bound": 36509434959473352,
+      "insertions": 3,
+      "wire_bytes": 56,
+      "factor_min": 1024,
+      "factor_max": 2000
+    },
+    {
+      "case": "maximum total weight",
+      "bound": 36757128377723964,
+      "insertions": 192,
+      "wire_bytes": 1921,
+      "factor_min": 1024,
+      "factor_max": 1024
+    },
+    {
+      "case": "all 64 bridges",
+      "bound": 39989134762130128,
+      "insertions": 64,
+      "wire_bytes": 455,
+      "factor_min": 1024,
+      "factor_max": 1024
+    },
+    {
+      "case": "maximum length and weight",
+      "bound": 39989134762129993,
+      "insertions": 6144,
+      "wire_bytes": 43585,
+      "factor_min": 1024,
+      "factor_max": 1024
+    }
+  ],
+  "malformed": [
+    "duplicate bridge",
+    "descending bridge",
+    "bridge outside column",
+    "sample outside seventh body",
+    "seventh body in base",
+    "zero column weight",
+    "truncated record",
+    "trailing byte",
+    "empty",
+    "too many columns",
+    "too many bytes"
+  ],
+  "geometric_checks": [
+    [
+      "neighboring and wrap bridges",
+      -1,
+      1446
+    ],
+    [
+      "neighboring and wrap bridges",
+      0,
+      1446
+    ],
+    [
+      "neighboring and wrap bridges",
+      1,
+      1446
+    ],
+    [
+      "same seventh sample in both sectors",
+      -1,
+      1446
+    ],
+    [
+      "same seventh sample in both sectors",
+      0,
+      1446
+    ],
+    [
+      "same seventh sample in both sectors",
+      1,
+      1446
+    ],
+    [
+      "fractional sector weights",
+      -1,
+      1386
+    ],
+    [
+      "fractional sector weights",
+      0,
+      1386
+    ],
+    [
+      "fractional sector weights",
+      1,
+      1386
+    ]
+  ],
+  "actual_pass2_leaf_B": [
+    [
+      0,
+      27411,
+      4,
+      60407104887357233,
+      [
+        [
+          0,
+          144
+        ],
+        [
+          1,
+          144
+        ]
+      ]
+    ],
+    [
+      0,
+      27411,
+      5,
+      60407104887357420,
+      [
+        [
+          0,
+          176
+        ],
+        [
+          1,
+          176
+        ]
+      ]
+    ],
+    [
+      0,
+      27411,
+      4,
+      60407104887357233,
+      [
+        [
+          0,
+          144
+        ],
+        [
+          1,
+          144
+        ]
+      ]
+    ]
+  ],
+  "B_T_rejections": [
+    "B outside T",
+    "nested T",
+    "bad T catalog index",
+    "malformed B after T"
+  ],
+  "rejected_fractional_cap_raw": 62807650,
+  "seconds": 2.585
+}
