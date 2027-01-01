@@ -40,7 +40,7 @@ jobs:
           ulimit -s 131072
           python3 -B -I -S -W error -X utf8 -u upper-area/smoke_area.py "$RUNNER_TEMP/sample"
           git diff --exit-code
-  upper-lean:
+  proof-modules:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -68,7 +68,7 @@ jobs:
         run: |
           set -euo pipefail
           ulimit -s 131072
-          python3 -B -I -S -X utf8 tools/check_modules.py cache upper
+          python3 -B -I -S -X utf8 tools/check_modules.py cache
           lake build +LebesgueCover.ConstantWidth:olean
           git diff --exit-code -- lake-manifest.json
       - name: Compile the area theorems from both integer tables and replay the kernel
@@ -83,44 +83,7 @@ jobs:
         run: |
           set -euo pipefail
           ulimit -s 131072
-          lake env bash -euo pipefail -c 'export LEAN_PATH="$RUNNER_TEMP/area:$LEAN_PATH"; python3 -B -I -S -X utf8 -u tools/check_modules.py check upper'
-          git diff --exit-code
-  lower-lean:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 90
-    steps:
-      - name: Fetch this commit without credentials
-        shell: bash
-        run: |
-          set -euo pipefail
-          git init -q .
-          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
-          git fetch --depth=1 --no-tags origin "$GITHUB_SHA"
-          git checkout --detach FETCH_HEAD
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          git rev-parse HEAD
-          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
-      - name: Install checksum-pinned Lean 4.33.1
-        shell: bash
-        run: |
-          set -euo pipefail
-          cd "$RUNNER_TEMP"
-          curl -fsSL --retry 3 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
-          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst' | sha256sum -c -
-          tar --zstd -xf lean.tar.zst
-          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
-      - name: Load locked dependencies and compile prerequisites
-        run: |
-          set -euo pipefail
-          ulimit -s 131072
-          python3 -B -I -S -X utf8 tools/check_modules.py cache lower
-          lake build +LebesgueCover.Defs:olean
-          git diff --exit-code -- lake-manifest.json
-      - name: Compile, audit and replay the new modules
-        run: |
-          set -euo pipefail
-          ulimit -s 131072
-          lake env python3 -B -I -S -X utf8 -u tools/check_modules.py check lower
+          lake env bash -euo pipefail -c 'export LEAN_PATH="$RUNNER_TEMP/area:$LEAN_PATH"; python3 -B -I -S -X utf8 -u tools/check_modules.py check'
           git diff --exit-code
   upper-replay:
     runs-on: ubuntu-24.04
@@ -140,6 +103,8 @@ jobs:
       - name: Recompute the parents and regenerate both integer polygon tables
         run: |
           set -euo pipefail
+          (cd Reference499 && sha256sum --strict -c SHA256SUMS.txt)
+          cmp Reference499/PROOF.md Upper218/Upper255/prec28/base/source/PROOF.md
           python3 -B -I -S -W error -X utf8 -u Upper218/review33.py --parents --rebuild
           git diff --exit-code
       - name: Recheck support transfer, intervals, convexity and areas independently
@@ -174,4 +139,36 @@ jobs:
         run: |
           set -euo pipefail
           python3 -B -I -S -W error -X utf8 -u tools/lower_smoke.py
+          git diff --exit-code
+  lower-integers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Fetch this commit without credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --depth=1 --no-tags origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+      - name: Install checksum-pinned Lean 4.33.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Prove both actual sign-polynomial minima and replay the generated Lean modules
+        run: |
+          set -euo pipefail
+          ulimit -s 131072
+          python3 -B -I -S -W error -X utf8 -u lower-sign/extract_sign.py LowerReview/sign33a.log --check
+          python3 -B -I -S -W error -X utf8 -u lower-sign/emit_sign.py "$RUNNER_TEMP/sign"
+          python3 -B -I -S -W error -X utf8 -u lower-sign/test_sign.py "$RUNNER_TEMP/sign"
           git diff --exit-code

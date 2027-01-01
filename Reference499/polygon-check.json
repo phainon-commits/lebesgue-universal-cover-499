@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "vertices": 499,
+  "grid_denominator": 1000000000000,
+  "integer_shoelace_sum": 1688161979569082894672789,
+  "area_fraction": "1688161979569082894672789/2000000000000000000000000",
+  "exact_area": "0.8440809897845414473363945",
+  "target": "84408099/100000000",
+  "boundary_junctions": 18,
+  "arc_subdivisions": [
+    14,
+    28,
+    30,
+    265,
+    33,
+    90
+  ],
+  "algebraic_curve_subdivisions": 24,
+  "second_order_sign_cells": 256,
+  "boxes": 502,
+  "vertex_tests": 248003,
+  "box_tests": 250498,
+  "scope": "Outer containment uses the tangent-triangle lemma and the covering proof.",
+  "negative_controls": [
+    {
+      "case": "drop one vertex",
+      "rejected": true,
+      "reason": "box outside polygon"
+    },
+    {
+      "case": "reverse cycle",
+      "rejected": true,
+      "reason": "polygon not strictly counterclockwise convex"
+    },
+    {
+      "case": "tighten to exact area",
+      "rejected": true,
+      "reason": "exact polygon area above or equal to threshold"
+    }
+  ]
+}

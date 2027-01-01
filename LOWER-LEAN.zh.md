@@ -5,8 +5,8 @@
 本目录给出具体试件、摆放归约和条件下界三项 Lean 结论。
 
 * [LowerEvidence.lean](LowerEvidence.lean) 中的 admissible 证明具体 24 件都满足直径限制。simultaneous_placements 从万有覆盖的定义推出可在同一覆盖体中分别放入这 24 件，无需给定姿态或搜索树。
-* [LowerPoses.lean](LowerPoses.lean) 中的 direct_placements 进一步证明，可以让所有试件只作旋转和平移，仍保留各试件局部原点的像。原定义允许反向等距变换，这里没有限制覆盖问题的定义。
-* 同一文件的 conditional_lower 接受一个明确前提 RotationTrees。只要对所有这样的正向摆放完成面积归约和树证明，即可得到
+* [LowerPoses.lean](LowerPoses.lean) 中的 direct_placements 证明可以让所有试件只作旋转和平移，仍保留各试件局部原点的像。[LowerWindow.lean](LowerWindow.lean) 的 normalized_placements 进一步固定坐标系，限制各试件的旋转角。原定义允许反向等距变换，这里没有限制覆盖问题的定义。
+* [LowerWindow.lean](LowerWindow.lean) 的 conditional_lower 接受一个明确前提 WindowTrees。只要对归约范围内的摆放完成面积估计和树证明，即可得到
 \[
 \Lambda \ \ge\ \frac{60445512758990871}{2^{56}}
  \ >\ 0.83885000000381 .
@@ -52,11 +52,23 @@ a=-(c+q),\quad b=-(c+p).
 \]
 这里的点可以在试件边界上。placed_disk 还去掉了圆盘自身的角度参数。to_geometry 从 RotationTrees 推出 [LowerEvidence.lean](LowerEvidence.lean) 的 conditional_C13b 所需的 GeometryAndTrees tests。
 
+## 旋转角和统一坐标系
+
+[LowerTurns.lean](LowerTurns.lean) 的 step_vertex 把正奇数阶试件的每个顶点送到后一个顶点。由镜像和单位球凸包引理，试件在任意整数倍 \(P_n=2\pi/n\) 旋转下保持不变。设 \(R_3,R_5\) 的初始方向依次为 \(a,b\)。因为
+\[
+  p=2P_5-P_3=2\pi/15,
+\]
+可取整数 \(m\)，使 \(\delta=b-a+mp\in[-p/2,p/2)\)。令 \(\gamma=a-mP_3\)，则 \(\gamma+\delta=b+2mP_5\)。故 \(R_3,R_5\) 可分别按 \(\gamma,\gamma+\delta\) 放入同一集合。
+
+[LowerMove.lean](LowerMove.lean) 将 \(K\) 沿整体等距变换取原像。该变换先在 \(\delta<0\) 时关于横轴反射，再旋转 \(\gamma\)，最后平移至圆盘中心。因为 \(R_3,R_5\) 都关于横轴对称，原像中两者的角度可分别取零和 \(|\delta|\)。其余试件各自用镜轴消去可能引入的反射，再按周期归约。凸性由仿射原像保持，外测度由线性等距同构的保测性、可测嵌入的原像公式及平移不变性保持。无需预设 \(K\) 可测。
+
+[LowerWindow.lean](LowerWindow.lean) 中的 normalize 还证明所有平移中心的两两距离保持不变。结论中圆盘中心为零，圆盘和 \(R_3\) 的角度均为零，\(R_5\) 的角度在 \([0,\pi/15]\)，其余正试件的角度在 \([0,2\pi/n)\)，不规则试件的角度在 \([0,2\pi)\)。除圆盘中心外，此处没有强加平移上界。to_rotation 以等面积将 WindowTrees 推回 RotationTrees。
+
 ## 仍需完成的证明
 
-[RotationTrees](LowerPoses.lean) 要求对任意面积小于 0.8390831 且容纳这些正向摆放的凸集，给出一个满足约束的姿态和 55 个单组证书。具体仍需以下工作。
+[WindowTrees](LowerWindow.lean) 要求对任意面积小于 0.8390831 且容纳上述规范摆放的凸集，给出一个满足约束的姿态和 55 个单组证书。具体仍需以下工作。
 
-1. 把圆盘中心和正三弧试件方向固定到求解器的坐标系中，核实正试件的角度周期归约、内接采样点和内半径。
+1. 核实圆盘和正试件的实际内接采样点、各试件的内半径以及连续坐标到求解器归一化坐标的编码。
 2. 从原始面积假设推得三角形平移截断和其他各体的平移范围，包括 [大平移论证](Lower850/frame/STRONG66.zh.md) 所需的全角度估计。
 3. 对实际有序扇形建立完整的绕数、面积计费、弓形补量、三角误差和取整误差证明。已有的局部引理没有把逐叶字节直接翻译成这些前提。
 4. 将 H8C 追踪、投影链接、二分、试件扩展与 361026 行补证转化为 Cert 构造并在内核中验收。19 步计算回放及其两个算术核独立于 Lean。

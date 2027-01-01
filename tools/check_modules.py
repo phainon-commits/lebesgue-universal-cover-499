@@ -4,7 +4,7 @@ import sys, subprocess, re, hashlib
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import verify
-MODULES = ['LowerRoots', 'Lower838850', 'UpperPlacement', 'LowerTrials', 'UpperAreaBridge', 'UpperFan', 'UpperSubset', 'UpperBound218', 'UpperCertificate218', 'LowerGrid', 'LowerGrid06', 'LowerGrid07', 'LowerGrid08', 'LowerGrid09', 'LowerGrid10', 'LowerGrid11', 'LowerGrid12', 'LowerGrid13', 'LowerGrid14', 'LowerGrid15', 'LowerGrid16', 'LowerGrid17', 'LowerGrid18', 'LowerGrid19', 'LowerGrid20', 'LowerGrid21', 'LowerGrid22', 'LowerGrid23', 'LowerEvidence', 'LowerDisks', 'LowerRegular', 'UpperAnchors', 'UpperFixed218', 'UpperGArithmetic', 'UpperGRounding', 'UpperG218', 'LowerRigid', 'LowerMirrors', 'LowerPoses']
+MODULES = ['LowerRoots', 'Lower838850', 'UpperPlacement', 'LowerTrials', 'UpperAreaBridge', 'UpperFan', 'UpperSubset', 'UpperBound218', 'UpperCertificate218', 'LowerGrid', 'LowerGrid06', 'LowerGrid07', 'LowerGrid08', 'LowerGrid09', 'LowerGrid10', 'LowerGrid11', 'LowerGrid12', 'LowerGrid13', 'LowerGrid14', 'LowerGrid15', 'LowerGrid16', 'LowerGrid17', 'LowerGrid18', 'LowerGrid19', 'LowerGrid20', 'LowerGrid21', 'LowerGrid22', 'LowerGrid23', 'LowerEvidence', 'LowerDisks', 'LowerRegular', 'UpperAnchors', 'UpperFixed218', 'UpperGArithmetic', 'UpperGRounding', 'UpperG218', 'LowerRigid', 'LowerMirrors', 'LowerPoses', 'LowerTurns', 'LowerMove', 'LowerWindow', 'Bounds']
 
 def check(v, msg):
     if not v: raise ValueError(msg)
@@ -12,9 +12,9 @@ def check(v, msg):
 def main():
     todo = verify.sources()
     names = {m for m,p,d in todo} | {'UpperAreaCore', 'UpperAreaProof', 'UpperArea'}
-    actual={p.stem for pat in ('Upper*.lean','Lower*.lean') for p in ROOT.glob(pat)}
-    check(len(MODULES)==len(actual) and set(MODULES)==actual, 'extra or missing module')
-    check(len(sys.argv) in (2,3), 'cache or check with optional lower/upper selector')
+    actual={p.stem for pat in ('Upper*.lean','Lower*.lean','Bounds.lean') for p in ROOT.glob(pat)}
+    check(len(MODULES)==len(actual) and set(MODULES)==actual and MODULES[-1]=='Bounds', 'extra or missing module')
+    check(len(sys.argv) in (2,3), 'cache, check or list with optional lower/upper selector')
     scope=sys.argv[2] if len(sys.argv)==3 else 'all'
     check(scope in ('lower','upper','all'),scope)
     modules=[m for m in MODULES if scope=='all' or m.lower().startswith(scope)]
@@ -25,6 +25,9 @@ def main():
         check(all(i in names or i.startswith(('Mathlib.','Init.')) for i in re.findall(r'(?m)^(?:public )?import ([\w.]+)',src)), name)
         names.add(name)
         todo.append((name,p,[]))
+    if sys.argv[1]=='list':
+        print(*modules,sep='\n')
+        return
     if sys.argv[1]=='cache':
         verify.download(todo)
         return

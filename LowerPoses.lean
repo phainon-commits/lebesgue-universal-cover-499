@@ -21,12 +21,12 @@ def Placed (K : Set Plane) (t : Fin 24 → Plane) (θ : Fin 24 → ℝ) : Prop :
 theorem direct_family (K : Set Plane) (g : Fin 24 → (Plane ≃ᵢ Plane))
     (hg : ∀ j, g j '' tests j ⊆ K) :
     ∃ θ : Fin 24 → ℝ, Placed K (fun j => g j 0) θ := by
-  unfold Placed
-  apply Classical.axiomOfChoice
-  intro j
-  obtain ⟨a, ha⟩ := mirror_tests j
-  obtain ⟨r, hr⟩ := direct_image (g j) (tests j) a ha
-  exact ⟨r, fun z hz => hg j (hr z hz)⟩
+  have step (j : Fin 24) :
+      ∃ α : ℝ, ∀ z ∈ tests j, rotIso α z + g j 0 ∈ K := by
+    obtain ⟨a, ha⟩ := mirror_tests j
+    obtain ⟨r, hr⟩ := direct_image (g j) (tests j) a ha
+    exact ⟨r, fun z hz => hg j (hr z hz)⟩
+  exact Classical.axiomOfChoice step
 
 theorem direct_placements (K : Set ℂ)
     (hu : ∀ S : Set ℂ, Metric.ediam S ≤ 1 → ∃ g : ℂ ≃ᵢ ℂ, g '' S ⊆ K) :
