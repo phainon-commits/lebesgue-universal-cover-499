@@ -25,7 +25,7 @@ The second command parses the Lean literals and traverses the generated partitio
 
 ## Data boundary
 
-`two_cases.json` contains the two sparse lists exactly as recorded and the associated integer fields used by this proof. Its SHA-256 is `d7d570d07d2e6f553a8029466702cd9a2d043d2b19c9dd25ce8dd3e7a272b9f7`. The input report has SHA-256 `dee378cb7a9d2297666219257c9c29e420ab215560c868ba754dc9e96969de88`. If a copy is available, use `python3 -B -I -S -W error -X utf8 extract_sign.py /path/to/sign33a.log --check` to check byte-for-byte extraction. Without `--check` the extractor creates a new file and refuses to overwrite an existing one.
+`two_cases.json` contains the two sparse lists exactly as recorded and the associated integer fields used by this proof. Its SHA-256 is `d7d570d07d2e6f553a8029466702cd9a2d043d2b19c9dd25ce8dd3e7a272b9f7`. The input report has SHA-256 `dee378cb7a9d2297666219257c9c29e420ab215560c868ba754dc9e96969de88`. With the [included report](../LowerReview/sign33a.log), use `python3 -B -I -S -W error -X utf8 extract_sign.py ../LowerReview/sign33a.log --check` to check byte-for-byte extraction. Without `--check` the extractor creates a new file and refuses to overwrite an existing one.
 
 ## Proof
 

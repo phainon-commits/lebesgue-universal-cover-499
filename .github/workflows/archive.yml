@@ -75,7 +75,11 @@ jobs:
         run: |
           set -euo pipefail
           ulimit -s 131072
+          python3 -B -I -S -X utf8 -W error -u upper-area/emit_area.py Upper218/Upper255/terra213 "$RUNNER_TEMP/area-sources" --emit-only
+          diff -qr generated/area "$RUNNER_TEMP/area-sources"
           python3 -B -I -S -X utf8 -W error -u upper-area/emit_area.py Upper218/Upper255/terra213 "$RUNNER_TEMP/area"
+          cmp generated/area/sources.sha256 "$RUNNER_TEMP/area/sources.sha256"
+          (cd "$RUNNER_TEMP/area" && sha256sum --quiet --strict -c "$GITHUB_WORKSPACE/generated/area/sources.sha256")
           python3 -B -I -S -W error -X utf8 -u check_upper_g.py Upper218/Upper255 "$RUNNER_TEMP/area"
           python3 -B -I -S -X utf8 -W error -u upper-area/test_area.py Upper218/Upper255/terra213 "$RUNNER_TEMP/area"
           git diff --exit-code
@@ -132,6 +136,7 @@ jobs:
           set -euo pipefail
           python3 -B -I -S -W error -X utf8 -u tools/unpack_lower.py --self-test
           python3 -B -I -S -W error -X utf8 -u LowerReview/checkCritical33.py
+          python3 -B -I -S -W error -X utf8 -u tools/check_archive.py
           python3 -B -I -S -W error -X utf8 -u check_lower.py --package Lower850 --checked Lower850/history/checked-20270101T020802013917Z.json --header-only > "$RUNNER_TEMP/cross.json"
           python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(d["aggregate"], len(d["negative"]), "controls")' "$RUNNER_TEMP/cross.json"
           git diff --exit-code
@@ -169,6 +174,10 @@ jobs:
           set -euo pipefail
           ulimit -s 131072
           python3 -B -I -S -W error -X utf8 -u lower-sign/extract_sign.py LowerReview/sign33a.log --check
+          python3 -B -I -S -W error -X utf8 -u lower-sign/emit_sign.py "$RUNNER_TEMP/sign-sources" --emit-only
+          diff -qr generated/sign "$RUNNER_TEMP/sign-sources"
           python3 -B -I -S -W error -X utf8 -u lower-sign/emit_sign.py "$RUNNER_TEMP/sign"
+          cmp generated/sign/sources.sha256 "$RUNNER_TEMP/sign/sources.sha256"
+          (cd "$RUNNER_TEMP/sign" && sha256sum --quiet --strict -c "$GITHUB_WORKSPACE/generated/sign/sources.sha256")
           python3 -B -I -S -W error -X utf8 -u lower-sign/test_sign.py "$RUNNER_TEMP/sign"
           git diff --exit-code

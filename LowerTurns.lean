@@ -23,7 +23,7 @@ theorem rot_add (a b : ℝ) (z : Plane) :
 
 theorem rev_rot (a : ℝ) (z : Plane) :
     reflIso 0 (rotIso a z) = rotIso (-a) (reflIso 0 z) := by
-  apply Complex.ext <;> simp [unitVec] <;> ring
+  apply Complex.ext <;> simp [unitVec]
 
 theorem rev_rev (z : Plane) : reflIso 0 (reflIso 0 z) = z :=
   (reflIso 0).apply_symm_apply z
@@ -141,7 +141,7 @@ theorem joint_angles (a b : ℝ) :
   obtain ⟨n, hl, hu⟩ := fold_angle (b - a + p / 2) p (by dsimp [p]; positivity)
   have he : p = 2 * (4 * gap 1) - 4 * gap 0 := by
     norm_num [p, gap] <;> ring
-  let γ := a + ((-n : ℤ) : ℝ) * (4 * gap 0)
+  let γ := a + (n : ℝ) * (4 * gap 0)
   let δ := b - a + (n : ℝ) * p
   have hc : γ + δ = b + ((2 * n : ℤ) : ℝ) * (4 * gap 1) := by
     unfold γ δ
@@ -154,7 +154,7 @@ theorem joint_angles (a b : ℝ) :
     rw [abs_le]
     constructor <;> linarith only [hl, hu, hp]
   · intro z hz
-    exact ⟨_, regular_period 0 (-n) z hz, (rot_add _ _ _).symm⟩
+    exact ⟨_, regular_period 0 n z hz, (rot_add _ _ _).symm⟩
   · rw [hc]
     intro z hz
     exact ⟨_, regular_period 1 (2 * n) z hz, (rot_add _ _ _).symm⟩

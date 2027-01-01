@@ -124,7 +124,7 @@ def linear (x : Assignment) : Terms → Int
 theorem sign_add (b : Bool) (u v : Int) : sign b (u + v) = sign b u + sign b v := by
   cases b
   · rfl
-  · exact Int.neg_add _ _
+  · exact Int.neg_add
 
 theorem combined_linear (x : Assignment) (k : Nat) (v : Int) (l : Terms) :
     linear x (combined k v l) = sign (x k) v + linear x l := by
@@ -134,7 +134,7 @@ theorem combined_linear (x : Assignment) (k : Nat) (v : Int) (l : Terms) :
     obtain ⟨j,a⟩ := p
     by_cases he : k = j
     · subst k
-      simp only [combined, if_pos rfl, linear, sign_add, Int.add_assoc]
+      simp only [combined, ↓reduceIte, linear, sign_add, Int.add_assoc]
     · simp only [combined, if_neg he, linear, ih]
       omega
 
