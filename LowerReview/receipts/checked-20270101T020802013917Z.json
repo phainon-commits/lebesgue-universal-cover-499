@@ -1,0 +1,2094 @@
+{
+  "compiler": {
+    "binaries": {
+      "engine.dll": "407474be9433fab356fb5db455e2f21ac0381143a3cd69f10e5d5e04bcb4291e",
+      "extra.dll": "12c6b056ee637ae399dbbd45134fb993fd5bccc608ed026ea8864bfbf0da22f7",
+      "multi.dll": "818d8c6db9e4ec47fdb10fb70be306122da250cb1cc59e7b2b1ee9a41ee579a4",
+      "second.dll": "b08f227325552e2105000e2b0b88ae7bd100739e631dd3374db164d9d09a0699"
+    },
+    "checked_arithmetic": true,
+    "clang": "clang version 22.1.4",
+    "flags": [
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fno-math-errno",
+      "-O2",
+      "-fsanitize=signed-integer-overflow,shift,integer-divide-by-zero,array-bounds",
+      "-fsanitize-trap=all",
+      "-ffreestanding",
+      "-fno-stack-protector",
+      "-fno-builtin",
+      "-shared",
+      "-nostdlib",
+      "-fuse-ld=lld",
+      "-Wl,--entry,entry",
+      "-Wl,--no-insert-timestamp"
+    ]
+  },
+  "completed_utc": "2027-01-01T02:08:02.013+00:00",
+  "continuation": {
+    "enabled": false,
+    "raw_blocks": 0,
+    "stages": []
+  },
+  "denominator": 72057594037927936,
+  "direct_numerator": 60445512758990871,
+  "manifest_sha256": "6272fd66a04a7a65626047742e77b5cc9dd26a4122803c520fe554933d704c03",
+  "primary_numerator": 60445512758990871,
+  "python": "3.12.0",
+  "seconds": 1867.45,
+  "steps": [
+    {
+      "args": [],
+      "end": "2027-01-01T01:37:06.779+00:00",
+      "name": "cutoff_exact.py",
+      "result": {
+        "area_lower_bound_dec_floor_1e15": 839020356278827,
+        "certified_area_lower_bound": "435857034517709680461643193156335789282698141946494530290237756364326165347197605206654047666965255197510197157231776341740879610730886733337072253688877992585853419806752710293942296471925028047426910691/519483265520274558611326549489594927190623640555259962604603931896623287829822590469932512315797494289512902571237015780284584861011268602260426963609628051757812500000000000000000000000000000000000000000",
+        "directions": 1025,
+        "disk_witnesses_including_origin": 513,
+        "minimum_fan_area": "142760065010759423711755174436137567875/170141183460469231731687303715884105728",
+        "minimum_fan_index": 7,
+        "reuleaux_witnesses": 384,
+        "rho": "1441/20000",
+        "rounding_budget": "1/17592186044416",
+        "target": "41951/50000"
+      },
+      "start": "2027-01-01T01:37:05.239+00:00"
+    },
+    {
+      "args": [],
+      "end": "2027-01-01T01:37:08.006+00:00",
+      "name": "cutoff29.py",
+      "result": {
+        "anchors": 13,
+        "finer_anchors": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "intervals": [
+          "shadow",
+          "shadow",
+          "shadow",
+          "shadow",
+          "shadow",
+          "shadow",
+          "shadow",
+          "shadow",
+          "shadow",
+          "shadow",
+          "shadow",
+          "shadow"
+        ],
+        "proved": true,
+        "rho": "1441/20000",
+        "sample_points": 2819,
+        "target": "8390831/10000000"
+      },
+      "start": "2027-01-01T01:37:06.785+00:00"
+    },
+    {
+      "args": [],
+      "end": "2027-01-01T01:37:11.436+00:00",
+      "name": "lower_all.py",
+      "result": {
+        "R3_floor_1e15": 839020356278827,
+        "arc_radial_margin": "45119/500000",
+        "cutoff_angle_samples": 257,
+        "grid_cutoffs_checked": 6,
+        "independent_cutoff_floor_1e12": 838762097450,
+        "other_cutoff_minimum": "1684932827/2000000000",
+        "root_cover_count": 12,
+        "roots": 55,
+        "seconds": 3.367,
+        "status": "PASS",
+        "trial_pairs": 18,
+        "trial_samples": [
+          {
+            "inradius_thousandths": 499,
+            "points": 1536,
+            "translation_percent": 0,
+            "trial": "R0"
+          },
+          {
+            "inradius_thousandths": 422,
+            "points": 192,
+            "translation_percent": 7,
+            "trial": "R3"
+          },
+          {
+            "inradius_thousandths": 474,
+            "points": 320,
+            "translation_percent": 15,
+            "trial": "R5"
+          },
+          {
+            "inradius_thousandths": 487,
+            "points": 448,
+            "translation_percent": 10,
+            "trial": "R7"
+          },
+          {
+            "inradius_thousandths": 492,
+            "points": 576,
+            "translation_percent": 9,
+            "trial": "R9"
+          },
+          {
+            "inradius_thousandths": 494,
+            "points": 704,
+            "translation_percent": 9,
+            "trial": "R11"
+          },
+          {
+            "inradius_thousandths": 460,
+            "points": 320,
+            "translation_percent": 20,
+            "trial": "P5 #6"
+          },
+          {
+            "inradius_thousandths": 460,
+            "points": 320,
+            "translation_percent": 20,
+            "trial": "P5 #7"
+          },
+          {
+            "inradius_thousandths": 460,
+            "points": 448,
+            "translation_percent": 20,
+            "trial": "H7 #8"
+          },
+          {
+            "inradius_thousandths": 460,
+            "points": 320,
+            "translation_percent": 20,
+            "trial": "P5 #9"
+          },
+          {
+            "inradius_thousandths": 460,
+            "points": 448,
+            "translation_percent": 20,
+            "trial": "H7 #10"
+          },
+          {
+            "inradius_thousandths": 460,
+            "points": 448,
+            "translation_percent": 20,
+            "trial": "H7 #11"
+          },
+          {
+            "inradius_thousandths": 460,
+            "points": 448,
+            "translation_percent": 20,
+            "trial": "H7 #12"
+          },
+          {
+            "inradius_thousandths": 460,
+            "points": 320,
+            "translation_percent": 20,
+            "trial": "P5 #13"
+          },
+          {
+            "inradius_thousandths": 460,
+            "points": 576,
+            "translation_percent": 20,
+            "trial": "H9 #14"
+          },
+          {
+            "inradius_thousandths": 460,
+            "points": 320,
+            "translation_percent": 20,
+            "trial": "P5 #15"
+          },
+          {
+            "inradius_thousandths": 460,
+            "points": 448,
+            "translation_percent": 20,
+            "trial": "H7 #16"
+          },
+          {
+            "inradius_thousandths": 460,
+            "points": 448,
+            "translation_percent": 20,
+            "trial": "H7 #17"
+          },
+          {
+            "inradius_thousandths": 460,
+            "points": 576,
+            "translation_percent": 20,
+            "trial": "H9 #18"
+          },
+          {
+            "inradius_thousandths": 460,
+            "points": 320,
+            "translation_percent": 20,
+            "trial": "P5 #19"
+          },
+          {
+            "inradius_thousandths": 460,
+            "points": 448,
+            "translation_percent": 20,
+            "trial": "H7 #20"
+          },
+          {
+            "inradius_thousandths": 460,
+            "points": 448,
+            "translation_percent": 20,
+            "trial": "H7 #21"
+          },
+          {
+            "inradius_thousandths": 460,
+            "points": 320,
+            "translation_percent": 20,
+            "trial": "P5 #22"
+          },
+          {
+            "inradius_thousandths": 460,
+            "points": 448,
+            "translation_percent": 20,
+            "trial": "H7 #23"
+          }
+        ]
+      },
+      "start": "2027-01-01T01:37:08.006+00:00"
+    },
+    {
+      "args": [],
+      "end": "2027-01-01T01:37:12.156+00:00",
+      "name": "review_engine.py",
+      "result": {
+        "elapsed_seconds": 0.6376579000007041,
+        "hashes": {
+          "engine.c": "27c475b4b2343092f06d7e11063e2bb01001d2a02b38a0a84024047542b9230f",
+          "engine.dll": "407474be9433fab356fb5db455e2f21ac0381143a3cd69f10e5d5e04bcb4291e"
+        },
+        "minimum_edge_squared_in_fixed_point_grid": 491341334512723394458077290,
+        "probe_export_present": false,
+        "sampled_leaves": [
+          {
+            "block": 0,
+            "bonus": 522285666774,
+            "bounds": [
+              62451538779140808,
+              62451538779140808,
+              62451538779140808,
+              62761355134870548
+            ],
+            "exact": true,
+            "oracle": 62761355134870548,
+            "sign_dimensions": 6
+          },
+          {
+            "block": 0,
+            "bonus": 747467225396,
+            "bounds": [
+              61096161767749628,
+              61096161767749628,
+              61096161767749628,
+              61428015281860422
+            ],
+            "exact": true,
+            "oracle": 61428015281860422,
+            "sign_dimensions": 6
+          },
+          {
+            "block": 4,
+            "bonus": 888504296329,
+            "bounds": [
+              63694610550343313,
+              63694610550343313,
+              63694610550343313,
+              63803189881664769
+            ],
+            "exact": true,
+            "oracle": 63803189881664769,
+            "sign_dimensions": 6
+          },
+          {
+            "block": 4,
+            "bonus": 1430197779360,
+            "bounds": [
+              63271505978622784,
+              63271505978622784,
+              63271505978622784,
+              63761681944990710
+            ],
+            "exact": true,
+            "oracle": 63761681944990710,
+            "sign_dimensions": 6
+          },
+          {
+            "block": 12,
+            "bonus": 1091311540550,
+            "bounds": [
+              61920899886124659,
+              61920899886124659,
+              61920899886124659,
+              63488124076357463
+            ],
+            "exact": false,
+            "oracle": 63790698948324119,
+            "sign_dimensions": 10
+          },
+          {
+            "block": 12,
+            "bonus": 838232192909,
+            "bounds": [
+              62311751625646064,
+              62311751625646064,
+              62311751625646064,
+              62958476550339746
+            ],
+            "exact": false,
+            "oracle": 63071814169809210,
+            "sign_dimensions": 14
+          },
+          {
+            "block": 27,
+            "bonus": 372365568388,
+            "bounds": [
+              60357015197228277,
+              60357015197228277,
+              60475616833029463,
+              60930758324093382
+            ],
+            "exact": false,
+            "oracle": 60953544189265155,
+            "sign_dimensions": 14
+          },
+          {
+            "block": 27,
+            "bonus": 569356999440,
+            "bounds": [
+              65967101964824810,
+              65967101964824810,
+              65967101964824810,
+              66637373544089754
+            ],
+            "exact": false,
+            "oracle": 66846617278832802,
+            "sign_dimensions": 14
+          },
+          {
+            "block": 54,
+            "bonus": 267471898909,
+            "bounds": [
+              60396650460492133,
+              60396650460492133,
+              60413366548485094,
+              60419420568726744
+            ],
+            "exact": false,
+            "oracle": 60430686820754364,
+            "sign_dimensions": 10
+          },
+          {
+            "block": 54,
+            "bonus": 276010266779,
+            "bounds": [
+              60388581501805490,
+              60388581501805490,
+              60410862682555924,
+              60415072181978853
+            ],
+            "exact": false,
+            "oracle": 60418076079283345,
+            "sign_dimensions": 10
+          }
+        ],
+        "signed_multiplication_checks": 0,
+        "synthetic": [
+          {
+            "bonus": 151563835925,
+            "bounds": [
+              56590540449811543,
+              56590540449811543,
+              56590540449811543,
+              56590540449811543
+            ],
+            "exact": true,
+            "mode": "zero",
+            "oracle": 56590540449811543,
+            "sign_dimensions": 0
+          },
+          {
+            "bonus": 151563836086,
+            "bounds": [
+              56590540449952892,
+              56590540449952892,
+              56590540449952892,
+              56590540449952892
+            ],
+            "exact": true,
+            "mode": "zero",
+            "oracle": 56590540449952892,
+            "sign_dimensions": 0
+          },
+          {
+            "bonus": 151563835925,
+            "bounds": [
+              56583818492061774,
+              56583818492061774,
+              56583819044553798,
+              56583819044553798
+            ],
+            "exact": true,
+            "mode": "errors",
+            "oracle": 56583819044553798,
+            "sign_dimensions": 8
+          },
+          {
+            "bonus": 151563836086,
+            "bounds": [
+              56583818492209875,
+              56583818492209875,
+              56583819044701896,
+              56583819044701896
+            ],
+            "exact": true,
+            "mode": "errors",
+            "oracle": 56583819044701896,
+            "sign_dimensions": 8
+          },
+          {
+            "bonus": 151563835925,
+            "bounds": [
+              56580706147176419,
+              56580706147176419,
+              56580706699668443,
+              56580706699668443
+            ],
+            "exact": true,
+            "mode": "signed centers",
+            "oracle": 56580706699668443,
+            "sign_dimensions": 8
+          },
+          {
+            "bonus": 151563836086,
+            "bounds": [
+              56580706147325481,
+              56580706147325481,
+              56580706699817502,
+              56580706699817502
+            ],
+            "exact": true,
+            "mode": "signed centers",
+            "oracle": 56580706699817502,
+            "sign_dimensions": 8
+          }
+        ]
+      },
+      "start": "2027-01-01T01:37:11.442+00:00"
+    },
+    {
+      "args": [],
+      "end": "2027-01-01T01:37:12.858+00:00",
+      "name": "review_extra.py",
+      "result": {
+        "equal_bounds": [
+          {
+            "bound": 36200363354094118,
+            "factors": [],
+            "weights": [
+              1
+            ]
+          },
+          {
+            "bound": 36516170017006948,
+            "factors": [
+              [
+                0,
+                515,
+                0,
+                0,
+                1
+              ]
+            ],
+            "weights": [
+              1
+            ]
+          },
+          {
+            "bound": 36330509496667826,
+            "factors": [
+              [
+                0,
+                460,
+                0,
+                1,
+                2
+              ]
+            ],
+            "weights": [
+              1
+            ]
+          },
+          {
+            "bound": 36276275439607131,
+            "factors": [
+              [
+                0,
+                610,
+                2,
+                0,
+                3
+              ]
+            ],
+            "weights": [
+              1
+            ]
+          },
+          {
+            "bound": 35269550181223582,
+            "factors": [
+              [
+                0,
+                1280,
+                1,
+                1,
+                3
+              ]
+            ],
+            "weights": [
+              1
+            ]
+          },
+          {
+            "bound": 36330509515116538,
+            "factors": [
+              [
+                0,
+                460,
+                0,
+                1,
+                2
+              ],
+              [
+                0,
+                515,
+                0,
+                0,
+                1
+              ]
+            ],
+            "weights": [
+              4294967295,
+              513,
+              123
+            ]
+          }
+        ],
+        "files": {
+          "augment.py": "5cf057e5a870e4ccae76634d3917a2638e7ba851a6afb2c69e54549bb29eff88",
+          "core7.h": "84805d922f95256decb2006501c816e79c87b0f2e8e9b5f447e897c4d96f1f58",
+          "extra.c": "ddddaa8f1480caa8371bccff5517f591f005175ddcccedae3bd92caf956bb77f",
+          "extra.dll": "12c6b056ee637ae399dbbd45134fb993fd5bccc608ed026ea8864bfbf0da22f7"
+        },
+        "pose_slot_switches": [
+          [
+            0,
+            4,
+            33855994694513774,
+            12322574320277482
+          ],
+          [
+            1,
+            5,
+            34569377587478876,
+            10150485104073598
+          ],
+          [
+            0,
+            4,
+            33855994694513774,
+            12322574320277482
+          ]
+        ],
+        "rejected_bad_indices": 3
+      },
+      "start": "2027-01-01T01:37:12.156+00:00"
+    },
+    {
+      "args": [],
+      "end": "2027-01-01T01:37:12.928+00:00",
+      "name": "frontier_check_test.py",
+      "result": {
+        "cases": [
+          "closed children share exact midpoint",
+          "valid T/B supports shared sample and maximal weight",
+          "separate sibling T bindings",
+          "exact links partition both closed children",
+          "split seventh axis within T",
+          "original W/D remains legal within T",
+          "automatic link only for contained projection",
+          "B without T",
+          "nested T",
+          "bool T id",
+          "T id out of range",
+          "split seventh axis outside T",
+          "bool split",
+          "split missing child",
+          "split with null child",
+          "self link",
+          "link with only partial common coverage",
+          "link to a sibling projection",
+          "duplicate bridge",
+          "descending bridges",
+          "out of range bridge",
+          "out of range sample",
+          "zero weight",
+          "truncated B",
+          "extra B byte",
+          "missing T branch",
+          "D carries witness",
+          "null placeholder",
+          "dyadic depth overflow",
+          "patch index exact",
+          "wrong patch order",
+          "bool patch index",
+          "missing patch record",
+          "stream reads next strict integer",
+          "trace duplicate index",
+          "trace trailing bytes",
+          "trace truncated payload",
+          "trace reaches screening guard",
+          "target exceeds screening guard",
+          "patch one unit too low",
+          "unbounded reported numerator bypasses cutoff",
+          "integer minima and strict decimal"
+        ],
+        "passed": 42
+      },
+      "start": "2027-01-01T01:37:12.859+00:00"
+    },
+    {
+      "args": [],
+      "end": "2027-01-01T01:37:12.999+00:00",
+      "name": "frontier_twin_test.py",
+      "result": {
+        "cases": [
+          "U-4 uses slot-specific axes and actual trial ID",
+          "U-5 uses different slot-specific axes and actual trial ID",
+          "U copies current split boxes rather than roots",
+          "post-U seventh split preserves shared midpoint and original axis",
+          "post-U ordinary split preserves the independent seventh interval",
+          "T and U accumulate by the actual trial ID",
+          "under U ordinary witnesses use only fourteen axes",
+          "A under U binds the repeated actual trial",
+          "link under U preserves common projection",
+          "missing U child",
+          "extra U child",
+          "null U child",
+          "boolean slot",
+          "non-integer slot",
+          "ordinary slot outside allowed pair",
+          "extra slot outside allowed pair",
+          "nested U inside U",
+          "nested U inside T",
+          "nested T inside U",
+          "B sample valid only for other slot",
+          "B without added slot",
+          "U with a missing split sibling",
+          "U at the depth limit needs a child beyond the limit",
+          "report compares shared and U-only counts",
+          "wrong production U-only counts",
+          "missing production U-only counts",
+          "wrong production shared counts",
+          "production implementation does not bind twin.py"
+        ],
+        "passed": 28
+      },
+      "start": "2027-01-01T01:37:12.928+00:00"
+    },
+    {
+      "args": [
+        "traces",
+        "--fresh"
+      ],
+      "end": "2027-01-01T01:39:15.961+00:00",
+      "name": "audit.py",
+      "result": {
+        "last_line": "stats [8488743, 13906, 365, 8474527, 32640918] 0 0.8383018407923948 4.420643619218456e-08 [(1, 1), (2, 3334), (3, 6476), (4, 5196), (5, 4496), (6, 3835), (7, 3460), (8, 3239), (9, 3214), (10, 2953), (11, 2907), (12, 2632), (13, 2689), (14, 2536), (15, 2547), (16, 2434), (17, 2312), (18, 2204), (19, 2211), (20, 2112), (21, 2097), (22, 2065), (23, 2004), (24, 2014)]"
+      },
+      "start": "2027-01-01T01:37:12.999+00:00"
+    },
+    {
+      "name": "audit.json",
+      "result": {
+        "blocks": [
+          "8086f39e94476b63604e1ddbca78363e43021b78b7eaa79f8aa075c579ad1f09",
+          "5521c197cde82e9b9f4f3e4144246e1f238a73853519b9d6bbb3b05f299aa9c7",
+          "6fcdc23564bf79927568d081341124efead267449cb21b8ffc184c673ebb8231",
+          "9074820f6a2180b6e7fa7438d5b994e592ee62212753de457ed30f90c3e1e3d0",
+          "e5447af513c97d0fb6c32f7e0fc24016e9ae7356b9a24b86f951853e442dba68",
+          "b266441b8204fa4f7ba03681268290d548436a5a0c9aa36d1c40a00326f8dfed",
+          "80aba29443295b3fdd812cc8e1c7a6fc6d88b633838e6004be4072de9ace64f9",
+          "4a0ef98c076402443821cd1a8e15b62dc90dd80525e3abd90f489f842796ca37",
+          "6af3f61e3d72fdc3eb595350d81884dfd444046c905bf21b1464dd7fdcb2ee62",
+          "c4a45913f4c99da158a3b7cc54546306b73a28c3fe29580ac7bd92bc0347407b",
+          "2e2223ecc3dee5dff329873c42b3416009778c84c72a9f97283da7b5cd6c0247",
+          "48202597d72c0e076ec8e37ed378b24d9859e823f45b56430c0428cd26178934",
+          "3c0b939c932c2c46d7e9fa7c4529ee948f6b0e4af01f8abca8f897d8f19d2c6c",
+          "4a555d41d30b09bc5145bb83a57712821385d4d3d2f337b2669e082e54e7aed8",
+          "ecc17efa86c0eead2a702ac4c2287f808a9516828f9800ed1da37c9587854ab8",
+          "c237677c4a203672f9b957c099a8cf4992edf4354109140e78985192f0ee0526",
+          "4f4893aafa5d57b2d0c065716851914879c97a7578468abcbda7301b2a9c5317",
+          "e349d55ce48a15731b180169801072bb2a1565ac38ee9715522c67a0823e0a70",
+          "b995fb7fa8e099c736af9decaf0bb6b8efc20d34443c2c79413a9cdf786929e9",
+          "6113b15219147231b0b3039b79a09f5c7b04c3a1ef4ac7ec78694e2227b2c99c",
+          "ac13ebf98f84b60654b12e31e6895bae86cdfe07d47f7f157ab570dd56897e27",
+          "b0b8cd4feea7f80ba303f030f5c2779f38ec2aa91c3e45a94029155746b7fd17",
+          "066803328dff8bedeceb1986b3c5e5d43e10e316c22069265f3abe8901130ed3",
+          "21ded10eec8673cca2f4855ccf6f75967cfa0e0549fda7455b1f4d6e67a08883",
+          "643e7a69bc64eb15cc04dcd7283643957366aab75c35bf1cf30ce6e29aabf869",
+          "ebda862a3641c1a143854acbc32594783377967279d15714f4df6d994d90d090",
+          "a467c7806c1d3ab2338dbddf2483efe0c3609395976c0dc44fc42caea3102f24",
+          "60bba4d2481a3bdc0c6521ae7b11aa11a2a367df1df4eb834dc08a95fd88af9c",
+          "c350e21a23942b9a132872ae1fb11efa1418a740316e9106816fb84b1dc26fbd",
+          "dbc441c6f544795bfb1278595e5de8141803fda9dba7ac3cf22f18ca7d2a8fdf",
+          "0c457c124a85d427abff5d9bbd833568e2b3ef8bc9c82794a81f69e8b70616b2",
+          "f0ffcefa816065d87160e031694af6e42ba38e00408e43167705bf52fe3395c8",
+          "f83e37d41bf607b36f9e4f7f6692d786198f02e12f9714ebe94f755f643ac9bf",
+          "203fc97abba482ecfb9749d7ce6945aa081da56b2f82c547814b113dd1679ba9",
+          "d483285a7fb053be9367d8df7e1b72852a8d5450ac5e50ad24453642bd28c5d6",
+          "082d80f4f7317179b59d9116fca1e0ec96eacaaf68f78b8a6dfde57a99b6dde9",
+          "df50220e9593dfbef5b2e7b3d36501fc99304a64b5ebbe6b654ccc488b0598f3",
+          "1fa5236e3ec2c2bcc2bfd6f4769a59b650b890fb2968750fee7fa6b622b8df49",
+          "99bead42d4b191d5dbdb05d7a5412ef8f76361c57898d7b93337af7383b98f57",
+          "9421ca3ff435ffe52b6bdc49d5ce7948bc57563225dfef0cfb8ef864d1e5c52b",
+          "038768dc8e994c6089318d3657dbef65105af94f07f2ead40ad7bfc80cc7f48e",
+          "d1604e141a6407b0d0ebff85a933a18e29959f6ac064c1131e177b64144f6c29",
+          "ff90f80dcd3a9af7c6b38e53763bd4e392ce64c60b48c3d82fd284d3226c1a07",
+          "d878754f3859c3d2824fbd97e1608ca93478e43c2ddda36154eadb2f132781b8",
+          "bf38c0e0fa2e99c99d3cda9e7a01d991a74fd6cbec485f18be309b87c238bb6a",
+          "e75003880d714868a33254c993baee2f1381219484415ddc637476201f2a0a1f",
+          "9bb256002e9f05c8da3271cb3b259be3aeb50b95f9c58bc839d28d36732a4da5",
+          "ad63b575126d7d6564717166f5b04bff20cce2ecd976e5a2454ca1a6d182bb85",
+          "e6f8512f526979ca0de3a4abc75ca654e8241e12b387b3d21ab1f7f9308c3bd3",
+          "ad9d9cef6d5344aeebc9b9c8366d91ceed0b884783df6f3298a25275bd6f9f3c",
+          "53102e59010fa88a949ecdc83c8a7a5e3c51a7eee4d72e046a2c076a732cb472",
+          "5e6878fe55450f2dcbca6ea7b88b72a1fb8ad357d2100a99305a61d41b5805f5",
+          "d780f2b9572b7e1428d01f64a0f86ad5ac37c86390ca6eb14f381ef2aef5e293",
+          "8a2c245e8b284800bba52c71134a08a3fb35966cfe386e025b9f60230ae3dd77",
+          "050872b6c742472077c305fec9bf83073dced751dd78ecea671b339e005a01d8"
+        ],
+        "cert": "f2070928b27abbf47914b42616c95200bd1b72deb307df1422796c2ed982ee37",
+        "counts": [
+          8488743,
+          13906,
+          365,
+          8474527,
+          32640918
+        ],
+        "inputs": {
+          "audit.py": "1f02dc64eaae0bc5d4e48383ce39097745174a9d85ef09ba15cd4e86f7551618",
+          "blocks.py": "17ebfc7f6b9e20451d0fe885e7ce8762cd3c68fdbf2d3134987668e323e6d37c",
+          "bodies.py": "628b92c9909791949b00fe76f6fbd2ab388ab406c18ca388130d16be0a8fd50f",
+          "engine.c": "27c475b4b2343092f06d7e11063e2bb01001d2a02b38a0a84024047542b9230f",
+          "engine.dll": "407474be9433fab356fb5db455e2f21ac0381143a3cd69f10e5d5e04bcb4291e",
+          "verify.py": "32839d969641b2ad7b80906699a430d5a02fa2a0d5aaac41e4fc3f7468c5928b"
+        },
+        "minimum": 60406013725066078,
+        "scale": 100000000000,
+        "screened": 2193111,
+        "source": "d3f9f4bb0b7486e8228f4381f7b5201b794008effe50defede0e3148dda80c2e",
+        "strict": 83830184079,
+        "twice_denominator": 72057594037927936,
+        "unresolved": 0
+      }
+    },
+    {
+      "args": [],
+      "end": "2027-01-01T01:39:18.343+00:00",
+      "name": "review_multi.py",
+      "result": {
+        "B_T_rejections": [
+          "B outside T",
+          "nested T",
+          "bad T catalog index",
+          "malformed B after T"
+        ],
+        "actual_pass2_leaf_B": [
+          [
+            0,
+            27411,
+            4,
+            60407104887357233,
+            [
+              [
+                0,
+                144
+              ],
+              [
+                1,
+                144
+              ]
+            ]
+          ],
+          [
+            0,
+            27411,
+            5,
+            60407104887357420,
+            [
+              [
+                0,
+                176
+              ],
+              [
+                1,
+                176
+              ]
+            ]
+          ],
+          [
+            0,
+            27411,
+            4,
+            60407104887357233,
+            [
+              [
+                0,
+                144
+              ],
+              [
+                1,
+                144
+              ]
+            ]
+          ]
+        ],
+        "exact_bounds": [
+          {
+            "bound": 36196863203358003,
+            "case": "base only",
+            "factor_max": null,
+            "factor_min": null,
+            "insertions": 0,
+            "wire_bytes": 15
+          },
+          {
+            "bound": 36757128377724101,
+            "case": "neighboring and wrap bridges",
+            "factor_max": 1024,
+            "factor_min": 1024,
+            "insertions": 2,
+            "wire_bytes": 21
+          },
+          {
+            "bound": 36155560252199415,
+            "case": "same seventh sample in both sectors",
+            "factor_max": 8344,
+            "factor_min": 2000,
+            "insertions": 2,
+            "wire_bytes": 21
+          },
+          {
+            "bound": 36943999190498077,
+            "case": "fractional sector weights",
+            "factor_max": 1459,
+            "factor_min": 1024,
+            "insertions": 3,
+            "wire_bytes": 28
+          },
+          {
+            "bound": 36509434959473352,
+            "case": "signed largest column weight",
+            "factor_max": 2000,
+            "factor_min": 1024,
+            "insertions": 3,
+            "wire_bytes": 56
+          },
+          {
+            "bound": 36757128377723964,
+            "case": "maximum total weight",
+            "factor_max": 1024,
+            "factor_min": 1024,
+            "insertions": 192,
+            "wire_bytes": 1921
+          },
+          {
+            "bound": 39989134762130128,
+            "case": "all 64 bridges",
+            "factor_max": 1024,
+            "factor_min": 1024,
+            "insertions": 64,
+            "wire_bytes": 455
+          },
+          {
+            "bound": 39989134762129993,
+            "case": "maximum length and weight",
+            "factor_max": 1024,
+            "factor_min": 1024,
+            "insertions": 6144,
+            "wire_bytes": 43585
+          }
+        ],
+        "files": {
+          "addcore.py": "ca850800df8787ef4519ea7f918486d9251a4b60b422c7d873937192531b546e",
+          "augment.py": "5cf057e5a870e4ccae76634d3917a2638e7ba851a6afb2c69e54549bb29eff88",
+          "core7.h": "84805d922f95256decb2006501c816e79c87b0f2e8e9b5f447e897c4d96f1f58",
+          "engine.c": "27c475b4b2343092f06d7e11063e2bb01001d2a02b38a0a84024047542b9230f",
+          "extra.c": "ddddaa8f1480caa8371bccff5517f591f005175ddcccedae3bd92caf956bb77f",
+          "multi.c": "ad143dc6dc1babafb06f9d12c9e22f5ae63dd9abfeaca56d64cdf998ea7c7f6c",
+          "multi.dll": "818d8c6db9e4ec47fdb10fb70be306122da250cb1cc59e7b2b1ee9a41ee579a4",
+          "traces/block-00.json": "8086f39e94476b63604e1ddbca78363e43021b78b7eaa79f8aa075c579ad1f09",
+          "wide.py": "c742acef9f859a1cc861d5e989700bb7a31cd07ec96dbcbb128ea67038916774"
+        },
+        "geometric_checks": [
+          [
+            "neighboring and wrap bridges",
+            -1,
+            1446
+          ],
+          [
+            "neighboring and wrap bridges",
+            0,
+            1446
+          ],
+          [
+            "neighboring and wrap bridges",
+            1,
+            1446
+          ],
+          [
+            "same seventh sample in both sectors",
+            -1,
+            1446
+          ],
+          [
+            "same seventh sample in both sectors",
+            0,
+            1446
+          ],
+          [
+            "same seventh sample in both sectors",
+            1,
+            1446
+          ],
+          [
+            "fractional sector weights",
+            -1,
+            1386
+          ],
+          [
+            "fractional sector weights",
+            0,
+            1386
+          ],
+          [
+            "fractional sector weights",
+            1,
+            1386
+          ]
+        ],
+        "malformed": [
+          "duplicate bridge",
+          "descending bridge",
+          "bridge outside column",
+          "sample outside seventh body",
+          "seventh body in base",
+          "zero column weight",
+          "truncated record",
+          "trailing byte",
+          "empty",
+          "too many columns",
+          "too many bytes"
+        ],
+        "rejected_fractional_cap_raw": 62807650,
+        "seconds": 2.274
+      },
+      "start": "2027-01-01T01:39:15.976+00:00"
+    },
+    {
+      "args": [],
+      "end": "2027-01-01T01:39:19.069+00:00",
+      "name": "direct_test.py",
+      "result": {
+        "fixture": [
+          36,
+          7506
+        ],
+        "negative": 21,
+        "record": {
+          "ordinary": 60420623905492016,
+          "second": 60420623905492426
+        },
+        "rejected": [
+          [
+            "ordinary old area",
+            "ValueError"
+          ],
+          [
+            "ordinary wrong slot",
+            "ValueError"
+          ],
+          [
+            "ordinary full domain",
+            "ValueError"
+          ],
+          [
+            "ordinary wrong type",
+            "ValueError"
+          ],
+          [
+            "ordinary nested U",
+            "ValueError"
+          ],
+          [
+            "ordinary nested T",
+            "ValueError"
+          ],
+          [
+            "ordinary no child",
+            "ValueError"
+          ],
+          [
+            "ordinary wrong index",
+            "ValueError"
+          ],
+          [
+            "second old area",
+            "ValueError"
+          ],
+          [
+            "second wrong slot",
+            "ValueError"
+          ],
+          [
+            "second full domain",
+            "ValueError"
+          ],
+          [
+            "second wrong type",
+            "ValueError"
+          ],
+          [
+            "second nested U",
+            "ValueError"
+          ],
+          [
+            "second nested T",
+            "ValueError"
+          ],
+          [
+            "second no child",
+            "ValueError"
+          ],
+          [
+            "second wrong index",
+            "ValueError"
+          ],
+          [
+            "unfinished input",
+            "ValueError"
+          ],
+          [
+            "extra input",
+            "ValueError"
+          ],
+          [
+            "wrong raw size",
+            "ValueError"
+          ],
+          [
+            "invalid marker",
+            "ValueError"
+          ],
+          [
+            "malformed patch order",
+            "ValueError"
+          ]
+        ]
+      },
+      "start": "2027-01-01T01:39:18.343+00:00"
+    },
+    {
+      "args": [
+        "traces",
+        "patch",
+        838850
+      ],
+      "end": "2027-01-01T01:45:45.781+00:00",
+      "name": "twin.py",
+      "result": {
+        "additional": 361026,
+        "audit_digest": "692fa95639ca97aa62effb9840ef5105a9fb4c8ceac50e0e66aec4862d390d3b",
+        "base": "d3f9f4bb0b7486e8228f4381f7b5201b794008effe50defede0e3148dda80c2e",
+        "case_counts": {
+          "10": 3702,
+          "11": 3448,
+          "12": 2865,
+          "13": 3376,
+          "14": 1584,
+          "15": 10,
+          "16": 6829,
+          "17": 2142,
+          "18": 566,
+          "19": 3718,
+          "20": 17,
+          "21": 5328,
+          "22": 5356,
+          "23": 1351,
+          "4": 13498,
+          "5": 696,
+          "6": 1814,
+          "7": 3340,
+          "8": 3206,
+          "9": 2257
+        },
+        "counts": {
+          "D": 43397,
+          "W": 4805941,
+          "automatic": 101619,
+          "link": 25524,
+          "seventh": 4257117,
+          "simultaneous": 4257117,
+          "split": 4513836
+        },
+        "den": 1000000,
+        "domain": "f2070928b27abbf47914b42616c95200bd1b72deb307df1422796c2ed982ee37",
+        "end": "2027-01-01T01:45:40.491+00:00",
+        "finish_utc": "2027-01-01T01:45:45.750+00:00",
+        "inputs": {
+          "implementation": {
+            "addcore.py": "ca850800df8787ef4519ea7f918486d9251a4b60b422c7d873937192531b546e",
+            "audit.py": "1f02dc64eaae0bc5d4e48383ce39097745174a9d85ef09ba15cd4e86f7551618",
+            "augment.py": "5cf057e5a870e4ccae76634d3917a2638e7ba851a6afb2c69e54549bb29eff88",
+            "blocks.py": "17ebfc7f6b9e20451d0fe885e7ce8762cd3c68fdbf2d3134987668e323e6d37c",
+            "bodies.py": "628b92c9909791949b00fe76f6fbd2ab388ab406c18ca388130d16be0a8fd50f",
+            "core7.h": "84805d922f95256decb2006501c816e79c87b0f2e8e9b5f447e897c4d96f1f58",
+            "engine.c": "27c475b4b2343092f06d7e11063e2bb01001d2a02b38a0a84024047542b9230f",
+            "engine.dll": "407474be9433fab356fb5db455e2f21ac0381143a3cd69f10e5d5e04bcb4291e",
+            "extra.c": "ddddaa8f1480caa8371bccff5517f591f005175ddcccedae3bd92caf956bb77f",
+            "extra.dll": "12c6b056ee637ae399dbbd45134fb993fd5bccc608ed026ea8864bfbf0da22f7",
+            "multi.c": "ad143dc6dc1babafb06f9d12c9e22f5ae63dd9abfeaca56d64cdf998ea7c7f6c",
+            "multi.dll": "818d8c6db9e4ec47fdb10fb70be306122da250cb1cc59e7b2b1ee9a41ee579a4",
+            "patch.py": "483b4c29d62fdb5ece0bc2c2b0ce426e98eda30e57eb5f89b491b397270f895d",
+            "project.py": "3f6d485768f553617c7de8257455cddf50018815321c1f44d99dc92cab1cced9",
+            "seal.py": "b70215bce04ec59051a0532d7f813aa50893eb07307eb171937c74a611040302",
+            "trace.py": "301283fb08057dcfc2fdde35379ec6d78b1cfface5adcb965868014f83a2d546",
+            "twin.py": "c0f0a04306ef49c88844b1aff250838504f28947484a2ade0f899e1496d6fb59",
+            "verify.py": "32839d969641b2ad7b80906699a430d5a02fa2a0d5aaac41e4fc3f7468c5928b",
+            "wide.py": "c742acef9f859a1cc861d5e989700bb7a31cd07ec96dbcbb128ea67038916774"
+          },
+          "patches": {
+            "f00.jsonl": "7d81f25e33bf502d2855704ae1b8dd0ac33cbab53307c6107c5eab356cae50e8",
+            "f01.jsonl": "a7648281eccfb7a4034827c59775ca57d608939bc96fd84643f536f1b224e743",
+            "f02.jsonl": "77c5bd985536284613fef937e454b5eb2422871b68cb3f21fa23c3f61017c3c8",
+            "f03.jsonl": "d56103a8028c3cdf1999da621ae18eeb460288bcb93c92446c6610f8a2cdfc01",
+            "f04.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "f05.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "f06.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "f07.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "f08.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "f09.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "f10.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "f11.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "f12.jsonl": "186058135fc3c699af4ef9f4bbb2c05f947f277756a3ecd78db425468fdcf0ce",
+            "f13.jsonl": "31f5f9ac15bb05cb0ea9a0bcede94fadcca120306332990dffb53baa720a6f48",
+            "f14.jsonl": "3194de79a3429071190e343cc53bf8f563d4d1e83f149de2a65bb6944e2a82eb",
+            "f15.jsonl": "c2c45202221584f7b2d33681c0fb68a38cb253cc90fbe03b03d5f0481170fb83",
+            "f16.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "f17.jsonl": "c1e49a58d9e74a6103978b504637ea03aded5203dbc383624c9f79eb77590fd0",
+            "f18.jsonl": "d5c06a82ca01160169e3efeeaab2e2f44e22a066e38f112fde4b834d47079fce",
+            "f19.jsonl": "ee00c1222e6cf1e56c86c2ae8748f1d47ed38ed7c2e644be62f8c55436598568",
+            "f20.jsonl": "7c1e87069b76d50729638993d6550b54e86ca5d4fb3bdfe1cc79655528bbf467",
+            "f21.jsonl": "5a00ebcab0a8407482eea29b6e99794aa19e359f0c9c540a07532c7e5e0ad1e5",
+            "f22.jsonl": "49a0cf633b75866cdc80962b818ced46d0be7a2fb94c12acc6b44fa90d123073",
+            "f23.jsonl": "e0914993cbfba0c4a4fe7ebe941fca531662f280abb6b677633ef0090d36940e",
+            "f24.jsonl": "43767f7b44d8f1d12e043da01bd10865229ae28f770e91a2beba695eb34d3197",
+            "f25.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "f26.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "f27.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "f28.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "f29.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "f30.jsonl": "56fc36277c7e0563df9fd4e61bdf66b8771f65497217b1b38a27fb1780a5fbd3",
+            "f31.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "f32.jsonl": "a34b1f1cd60077d031acf365d2ad525f17cf5a173bac213f00e726c93ec1bfc6",
+            "f33.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "f34.jsonl": "766c80d1dbe1a9ec6bbedde9f2b9b92f780028ffe52b893d81927339801ac523",
+            "f35.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "f36.jsonl": "3ea5808dfe873e546bfc800dbda23f6d52b256be6153cefdf2c4ab3722948445",
+            "f37.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "f38.jsonl": "215ef5aa9350773e6963e70baba53dfb43df6cd38bd002c7670a797c0e58b7b9",
+            "f39.jsonl": "29d0b8830ee9633f9bae40ee3e592908974479da0f86feec2de5176c4e6c03f9",
+            "f40.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "f41.jsonl": "a49774a7007197ec88be9d03d875868610b6cbbd2e840aec0b81bfa5551cbb02",
+            "f42.jsonl": "6f624141667fd5969f2c1e96ea4fa546777d530491d5fae0b6ce90ce7e22108f",
+            "f43.jsonl": "d178fee7ec3f337abb17326b4b54613cc327d2246873d7a938020377ab0c5009",
+            "f44.jsonl": "4b42eaca1887f2137ee850838bbf3c081278e53411806a75d537e4ddb5007059",
+            "f45.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "f46.jsonl": "472390417aa627639e6810ae55ba8a5975b189970fc75e200172a898aaec8f0c",
+            "f47.jsonl": "44881731db32a736b36997793286d3c695a3830abafbacf0639c1ec67915eac3",
+            "f48.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "f49.jsonl": "838ceb8001aea411bcf39dc8b6b94c5748fc6a9623ab82347037568575d3d0b2",
+            "f50.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "f51.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "f52.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "f53.jsonl": "984be380d3619e8f169d13d96fce60ed029c13fed5a7e5fbcafbd653ce5291c3",
+            "f54.jsonl": "16f1f06675480e4a1186ccbf8a60f363eeeae2564a72b164ea5a5765d24a3350"
+          }
+        },
+        "min_patch": 60445512758990871,
+        "minimum_uniform": 60445512758715850,
+        "original_subthreshold": 462645,
+        "raw_arg": [
+          46,
+          163969
+        ],
+        "raw_min": 60445512796287150,
+        "retained": 1730466,
+        "start": "2027-01-01T01:39:31.097+00:00",
+        "start_utc": "2027-01-01T01:39:26.781+00:00",
+        "strict_1e14": 83885000000381,
+        "target": 838850,
+        "twice_den": 72057594037927936,
+        "twin_counts": {
+          "10": 3702,
+          "11": 419,
+          "12": 2851,
+          "13": 3330,
+          "14": 103,
+          "17": 2142,
+          "18": 497,
+          "19": 3703,
+          "21": 5057,
+          "22": 1381,
+          "4": 10260,
+          "5": 511,
+          "6": 1792,
+          "7": 199,
+          "8": 251,
+          "9": 2234
+        },
+        "verified_numerator": 60445512758990871,
+        "where": [
+          15,
+          153813,
+          9
+        ]
+      },
+      "start": "2027-01-01T01:39:19.070+00:00"
+    },
+    {
+      "args": [],
+      "end": "2027-01-01T01:45:49.370+00:00",
+      "name": "edge.py",
+      "result": {
+        "checked": [
+          {
+            "block": 15,
+            "box": [
+              [
+                12,
+                20,
+                2,
+                2
+              ],
+              [
+                12,
+                20,
+                1,
+                0
+              ],
+              [
+                0,
+                16,
+                3,
+                7
+              ],
+              [
+                17,
+                18,
+                0,
+                0
+              ],
+              [
+                14,
+                16,
+                1,
+                1
+              ],
+              [
+                20,
+                28,
+                3,
+                5
+              ],
+              [
+                16,
+                18,
+                0,
+                0
+              ],
+              [
+                12,
+                16,
+                2,
+                2
+              ],
+              [
+                0,
+                32,
+                8,
+                22
+              ],
+              [
+                0,
+                32,
+                5,
+                16
+              ],
+              [
+                0,
+                32,
+                5,
+                14
+              ],
+              [
+                0,
+                32,
+                5,
+                31
+              ],
+              [
+                0,
+                32,
+                4,
+                7
+              ],
+              [
+                0,
+                32,
+                4,
+                8
+              ],
+              [
+                0,
+                32,
+                6,
+                59
+              ],
+              [
+                0,
+                32,
+                1,
+                1
+              ],
+              [
+                0,
+                32,
+                0,
+                0
+              ]
+            ],
+            "case": "minimum on patch",
+            "columns": 13,
+            "depth": 9,
+            "inserts": 60,
+            "leaf": 153813,
+            "op": "B",
+            "primary_numerator": 60445512758990871,
+            "python_numerator": 60445627354288855,
+            "requested_numerator": 60445512758990871,
+            "sha256": "e9a371fff1943a606efcef6e49fda710609d3f978fc8a502374f0956b2420197",
+            "sign_nodes": 88,
+            "trial": 23
+          },
+          {
+            "block": 46,
+            "box": [
+              [
+                12,
+                20,
+                1,
+                0
+              ],
+              [
+                12,
+                20,
+                1,
+                1
+              ],
+              [
+                0,
+                16,
+                4,
+                9
+              ],
+              [
+                17,
+                18,
+                0,
+                0
+              ],
+              [
+                14,
+                16,
+                2,
+                1
+              ],
+              [
+                20,
+                28,
+                5,
+                29
+              ],
+              [
+                16,
+                18,
+                1,
+                1
+              ],
+              [
+                12,
+                16,
+                1,
+                1
+              ],
+              [
+                0,
+                32,
+                9,
+                330
+              ],
+              [
+                0,
+                32,
+                3,
+                4
+              ],
+              [
+                0,
+                32,
+                2,
+                1
+              ],
+              [
+                0,
+                32,
+                4,
+                13
+              ],
+              [
+                0,
+                32,
+                2,
+                2
+              ],
+              [
+                0,
+                32,
+                2,
+                1
+              ]
+            ],
+            "case": "minimum retained",
+            "columns": 5,
+            "depth": 0,
+            "inserts": 0,
+            "leaf": 163969,
+            "op": "raw",
+            "primary_numerator": 60445512796287150,
+            "python_numerator": 60445512796291412,
+            "requested_numerator": 60445512796287150,
+            "sha256": "e73a82195f9f37a0fca214e963bd322a818833c28a4be9608ca68cd4f33558b3",
+            "sign_nodes": 14,
+            "trial": null
+          },
+          {
+            "block": 36,
+            "box": [
+              [
+                0,
+                32,
+                4,
+                8
+              ],
+              [
+                0,
+                32,
+                4,
+                8
+              ],
+              [
+                0,
+                32,
+                4,
+                4
+              ],
+              [
+                0,
+                32,
+                5,
+                18
+              ],
+              [
+                0,
+                32,
+                5,
+                14
+              ],
+              [
+                0,
+                32,
+                5,
+                29
+              ],
+              [
+                0,
+                32,
+                4,
+                8
+              ],
+              [
+                0,
+                32,
+                4,
+                7
+              ],
+              [
+                0,
+                32,
+                3,
+                3
+              ],
+              [
+                0,
+                32,
+                3,
+                4
+              ],
+              [
+                0,
+                32,
+                3,
+                3
+              ],
+              [
+                0,
+                32,
+                0,
+                0
+              ],
+              [
+                0,
+                32,
+                0,
+                0
+              ],
+              [
+                0,
+                32,
+                0,
+                0
+              ],
+              [
+                0,
+                32,
+                5,
+                15
+              ],
+              [
+                0,
+                32,
+                3,
+                4
+              ],
+              [
+                0,
+                32,
+                3,
+                3
+              ]
+            ],
+            "case": "repeated trial",
+            "columns": 5,
+            "depth": 3,
+            "inserts": 20,
+            "leaf": 7506,
+            "op": "B",
+            "primary_numerator": 60420623905492016,
+            "python_numerator": 60420623905500598,
+            "requested_numerator": 60420292600802575,
+            "sha256": "350177987573d4e0c3da6cb369679de33a2be3d9dc762dece87b4981e3900a49",
+            "sign_nodes": 14,
+            "trial": 17
+          }
+        ],
+        "denominator": 72057594037927936,
+        "sign_tests": 112
+      },
+      "start": "2027-01-01T01:45:45.784+00:00"
+    },
+    {
+      "args": [],
+      "end": "2027-01-01T01:46:01.602+00:00",
+      "name": "edge_negative.py",
+      "result": {
+        "cases": [
+          "zero interval",
+          "invalid dyadic index",
+          "angle outside domain",
+          "translation outside range",
+          "wrong audit",
+          "wrong minimum",
+          "wrong denominator",
+          "wrong depth",
+          "wrong packet digest",
+          "empty packet at matching index",
+          "unknown sentinel",
+          "artificial local minimum"
+        ],
+        "positive": 3,
+        "rejected": 12
+      },
+      "start": "2027-01-01T01:45:49.370+00:00"
+    },
+    {
+      "args": [
+        "--self-test"
+      ],
+      "end": "2027-01-01T01:46:01.670+00:00",
+      "name": "preflight27.py",
+      "result": {
+        "negative": 15,
+        "positive": 3,
+        "rejected": [
+          "release differs",
+          "release target",
+          "strict decimal",
+          "original report patch digest",
+          "patch tree balance",
+          "U not contained",
+          "join patch digest",
+          "join byte count",
+          "join row count",
+          "join row count",
+          "fresh replay patch digest",
+          "extended witness balance",
+          "fresh replay count differs",
+          "incomplete patch file set",
+          "fresh replay falls short of release"
+        ]
+      },
+      "start": "2027-01-01T01:46:01.602+00:00"
+    },
+    {
+      "args": [
+        "--fresh",
+        "../lower/result.json"
+      ],
+      "end": "2027-01-01T01:46:07.519+00:00",
+      "name": "preflight27.py",
+      "result": {
+        "level": 838850,
+        "patch_files": 55,
+        "published_numerator": 60445512758990871,
+        "replay_numerator": 60445512758990871,
+        "rows": 361026
+      },
+      "start": "2027-01-01T01:46:01.671+00:00"
+    },
+    {
+      "args": [
+        "--source",
+        "../lower",
+        "--audit",
+        "../lower/traces",
+        "--patch",
+        "../lower/patch",
+        "--guard",
+        839083,
+        "--level",
+        838850,
+        "--replay",
+        "--report",
+        "../lower/result.json"
+      ],
+      "end": "2027-01-01T01:57:43.313+00:00",
+      "name": "frontier_twin.py",
+      "result": {
+        "additional": 361026,
+        "audit_digest": "692fa95639ca97aa62effb9840ef5105a9fb4c8ceac50e0e66aec4862d390d3b",
+        "blocks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54
+        ],
+        "counts": {
+          "B": 4257117,
+          "D": 43397,
+          "W": 548824,
+          "additional": 361026,
+          "automatic": 101619,
+          "link": 25524,
+          "original_subthreshold": 462645,
+          "retained": 1730466,
+          "split": 4513836
+        },
+        "extra_trial_counts": {
+          "10": 3702,
+          "11": 3448,
+          "12": 2865,
+          "13": 3376,
+          "14": 1584,
+          "15": 10,
+          "16": 6829,
+          "17": 2142,
+          "18": 566,
+          "19": 3718,
+          "20": 17,
+          "21": 5328,
+          "22": 5356,
+          "23": 1351,
+          "4": 13498,
+          "5": 696,
+          "6": 1814,
+          "7": 3340,
+          "8": 3206,
+          "9": 2257
+        },
+        "guard": 839083,
+        "min_patch": 60445512758990871,
+        "numerical_inputs": {
+          "addcore.py": "ca850800df8787ef4519ea7f918486d9251a4b60b422c7d873937192531b546e",
+          "augment.py": "5cf057e5a870e4ccae76634d3917a2638e7ba851a6afb2c69e54549bb29eff88",
+          "core7.h": "84805d922f95256decb2006501c816e79c87b0f2e8e9b5f447e897c4d96f1f58",
+          "extra.c": "ddddaa8f1480caa8371bccff5517f591f005175ddcccedae3bd92caf956bb77f",
+          "extra.dll": "12c6b056ee637ae399dbbd45134fb993fd5bccc608ed026ea8864bfbf0da22f7",
+          "multi.c": "ad143dc6dc1babafb06f9d12c9e22f5ae63dd9abfeaca56d64cdf998ea7c7f6c",
+          "multi.dll": "818d8c6db9e4ec47fdb10fb70be306122da250cb1cc59e7b2b1ee9a41ee579a4",
+          "patch.py": "483b4c29d62fdb5ece0bc2c2b0ce426e98eda30e57eb5f89b491b397270f895d",
+          "project.py": "3f6d485768f553617c7de8257455cddf50018815321c1f44d99dc92cab1cced9",
+          "trace.py": "301283fb08057dcfc2fdde35379ec6d78b1cfface5adcb965868014f83a2d546",
+          "twin.py": "c0f0a04306ef49c88844b1aff250838504f28947484a2ade0f899e1496d6fb59"
+        },
+        "numerical_replay": true,
+        "original_subthreshold": 462645,
+        "patches": {
+          "f00.jsonl": "7d81f25e33bf502d2855704ae1b8dd0ac33cbab53307c6107c5eab356cae50e8",
+          "f01.jsonl": "a7648281eccfb7a4034827c59775ca57d608939bc96fd84643f536f1b224e743",
+          "f02.jsonl": "77c5bd985536284613fef937e454b5eb2422871b68cb3f21fa23c3f61017c3c8",
+          "f03.jsonl": "d56103a8028c3cdf1999da621ae18eeb460288bcb93c92446c6610f8a2cdfc01",
+          "f04.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "f05.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "f06.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "f07.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "f08.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "f09.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "f10.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "f11.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "f12.jsonl": "186058135fc3c699af4ef9f4bbb2c05f947f277756a3ecd78db425468fdcf0ce",
+          "f13.jsonl": "31f5f9ac15bb05cb0ea9a0bcede94fadcca120306332990dffb53baa720a6f48",
+          "f14.jsonl": "3194de79a3429071190e343cc53bf8f563d4d1e83f149de2a65bb6944e2a82eb",
+          "f15.jsonl": "c2c45202221584f7b2d33681c0fb68a38cb253cc90fbe03b03d5f0481170fb83",
+          "f16.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "f17.jsonl": "c1e49a58d9e74a6103978b504637ea03aded5203dbc383624c9f79eb77590fd0",
+          "f18.jsonl": "d5c06a82ca01160169e3efeeaab2e2f44e22a066e38f112fde4b834d47079fce",
+          "f19.jsonl": "ee00c1222e6cf1e56c86c2ae8748f1d47ed38ed7c2e644be62f8c55436598568",
+          "f20.jsonl": "7c1e87069b76d50729638993d6550b54e86ca5d4fb3bdfe1cc79655528bbf467",
+          "f21.jsonl": "5a00ebcab0a8407482eea29b6e99794aa19e359f0c9c540a07532c7e5e0ad1e5",
+          "f22.jsonl": "49a0cf633b75866cdc80962b818ced46d0be7a2fb94c12acc6b44fa90d123073",
+          "f23.jsonl": "e0914993cbfba0c4a4fe7ebe941fca531662f280abb6b677633ef0090d36940e",
+          "f24.jsonl": "43767f7b44d8f1d12e043da01bd10865229ae28f770e91a2beba695eb34d3197",
+          "f25.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "f26.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "f27.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "f28.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "f29.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "f30.jsonl": "56fc36277c7e0563df9fd4e61bdf66b8771f65497217b1b38a27fb1780a5fbd3",
+          "f31.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "f32.jsonl": "a34b1f1cd60077d031acf365d2ad525f17cf5a173bac213f00e726c93ec1bfc6",
+          "f33.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "f34.jsonl": "766c80d1dbe1a9ec6bbedde9f2b9b92f780028ffe52b893d81927339801ac523",
+          "f35.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "f36.jsonl": "3ea5808dfe873e546bfc800dbda23f6d52b256be6153cefdf2c4ab3722948445",
+          "f37.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "f38.jsonl": "215ef5aa9350773e6963e70baba53dfb43df6cd38bd002c7670a797c0e58b7b9",
+          "f39.jsonl": "29d0b8830ee9633f9bae40ee3e592908974479da0f86feec2de5176c4e6c03f9",
+          "f40.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "f41.jsonl": "a49774a7007197ec88be9d03d875868610b6cbbd2e840aec0b81bfa5551cbb02",
+          "f42.jsonl": "6f624141667fd5969f2c1e96ea4fa546777d530491d5fae0b6ce90ce7e22108f",
+          "f43.jsonl": "d178fee7ec3f337abb17326b4b54613cc327d2246873d7a938020377ab0c5009",
+          "f44.jsonl": "4b42eaca1887f2137ee850838bbf3c081278e53411806a75d537e4ddb5007059",
+          "f45.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "f46.jsonl": "472390417aa627639e6810ae55ba8a5975b189970fc75e200172a898aaec8f0c",
+          "f47.jsonl": "44881731db32a736b36997793286d3c695a3830abafbacf0639c1ec67915eac3",
+          "f48.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "f49.jsonl": "838ceb8001aea411bcf39dc8b6b94c5748fc6a9623ab82347037568575d3d0b2",
+          "f50.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "f51.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "f52.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "f53.jsonl": "984be380d3619e8f169d13d96fce60ed029c13fed5a7e5fbcafbd653ce5291c3",
+          "f54.jsonl": "16f1f06675480e4a1186ccbf8a60f363eeeae2564a72b164ea5a5765d24a3350"
+        },
+        "production_report_matches": true,
+        "raw_min": 60445512796287150,
+        "retained": 1730466,
+        "strict_1e14": 83885000000381,
+        "target": 838850,
+        "twin_counts": {
+          "10": 3702,
+          "11": 419,
+          "12": 2851,
+          "13": 3330,
+          "14": 103,
+          "17": 2142,
+          "18": 497,
+          "19": 3703,
+          "21": 5057,
+          "22": 1381,
+          "4": 10260,
+          "5": 511,
+          "6": 1792,
+          "7": 199,
+          "8": 251,
+          "9": 2234
+        },
+        "verified_numerator": 60445512758990871
+      },
+      "start": "2027-01-01T01:46:07.519+00:00"
+    },
+    {
+      "args": [
+        "--numerator",
+        60445512758990871
+      ],
+      "end": "2027-01-01T02:07:53.452+00:00",
+      "name": "direct.py",
+      "result": {
+        "automatic": 101619,
+        "counts": [
+          8488743,
+          13906,
+          365,
+          8474527,
+          32640918
+        ],
+        "denominator": 72057594037927936,
+        "extra": 361026,
+        "full": true,
+        "library": "b08f227325552e2105000e2b0b88ae7bd100739e631dd3374db164d9d09a0699",
+        "numerator": 60445512758990871,
+        "proof": {
+          "B": 4257117,
+          "D": 43397,
+          "W": 548824,
+          "extended": 65103,
+          "link": 25524,
+          "reused": 38432,
+          "split": 4513836
+        },
+        "sample": null,
+        "seconds": 610.045
+      },
+      "start": "2027-01-01T01:57:43.313+00:00"
+    },
+    {
+      "args": [
+        "traces",
+        "patch",
+        838850
+      ],
+      "end": "2027-01-01T02:07:57.509+00:00",
+      "name": "negative.py",
+      "result": {
+        "details": [
+          [
+            "wrong input digest",
+            "ValueError",
+            "wrong certificate"
+          ],
+          [
+            "header with missing body",
+            "ValueError",
+            "certificate size"
+          ],
+          [
+            "overlapping roots",
+            "ValueError",
+            "overlap"
+          ],
+          [
+            "unattained target",
+            "ValueError",
+            "invalid"
+          ],
+          [
+            "below threshold",
+            "ValueError",
+            "('patch threshold', 0, 27411, 0, 60407842958195250)"
+          ],
+          [
+            "invalid seventh pose split",
+            "ValueError",
+            "invalid"
+          ],
+          [
+            "backlink",
+            "ValueError",
+            "bad patch link"
+          ],
+          [
+            "seventh body out of range",
+            "ValueError",
+            "extra trial"
+          ],
+          [
+            "multi without test",
+            "ValueError",
+            "invalid"
+          ],
+          [
+            "multi empty",
+            "ValueError",
+            "invalid"
+          ],
+          [
+            "multi invalid fan",
+            "ValueError",
+            "('bad augmented fan', 0, 27411, -65)"
+          ],
+          [
+            "multi wrong argument",
+            "ValueError",
+            "invalid"
+          ],
+          [
+            "nested choices",
+            "ValueError",
+            "invalid"
+          ],
+          [
+            "seventh leaf without test",
+            "ValueError",
+            "invalid"
+          ],
+          [
+            "empty witness",
+            "ValueError",
+            "('engine', -215)"
+          ],
+          [
+            "missing sibling",
+            "ValueError",
+            "bad patch split"
+          ],
+          [
+            "tampered full replay",
+            "ValueError",
+            "bad patch link"
+          ],
+          [
+            "boolean key",
+            "ValueError",
+            "invalid patch key"
+          ],
+          [
+            "float key",
+            "ValueError",
+            "invalid patch key"
+          ],
+          [
+            "string key",
+            "ValueError",
+            "invalid patch key"
+          ],
+          [
+            "null key",
+            "ValueError",
+            "invalid patch key"
+          ],
+          [
+            "wrong key",
+            "ValueError",
+            "invalid patch key"
+          ],
+          [
+            "too short",
+            "ValueError",
+            "invalid patch key"
+          ],
+          [
+            "too long",
+            "ValueError",
+            "invalid patch key"
+          ],
+          [
+            "wrong outer type",
+            "ValueError",
+            "invalid patch key"
+          ],
+          [
+            "full replay float alias",
+            "ValueError",
+            "invalid patch key"
+          ]
+        ],
+        "rejected": 26
+      },
+      "start": "2027-01-01T02:07:53.452+00:00"
+    }
+  ],
+  "strict_1e14": 83885000000381,
+  "verified_numerator": 60445512758990871
+}

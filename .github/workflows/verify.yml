@@ -1,4 +1,4 @@
-name: Verify the 499-gon in Lean
+name: Verify the baseline and the full lower release
 on:
   workflow_dispatch:
 
@@ -72,3 +72,43 @@ jobs:
           set -euo pipefail
           ulimit -s 131072
           lake env python3 -I -S -B tools/verify.py --replay
+  lower-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 250
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - name: Fetch this commit without credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --depth=1 --no-tags origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+      - name: Download the complete public asset and compare all files with this commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          df -h "$RUNNER_TEMP"
+          python3 -B -I -S -W error -X utf8 -u tools/unpack_lower.py --self-test
+          curl --proto '=https' --proto-redir '=https' -fLsS --retry 4 --max-time 1200 -o "$RUNNER_TEMP/lebesgue-lower-0838850.zip" \
+            https://github.com/phainon-commits/lebesgue-universal-cover-499/releases/download/bounds-2027-01-01/lebesgue-lower-0838850.zip
+          python3 -B -I -S -W error -X utf8 -u tools/unpack_lower.py "$RUNNER_TEMP/lebesgue-lower-0838850.zip" "$RUNNER_TEMP/public-lower"
+      - name: Run the full fresh lower replay under Linux limits
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 --version
+          clang --version
+          cd "$RUNNER_TEMP/public-lower"
+          python3 -B -I -S -W error -X utf8 -u run_linux.py
+      - name: Bind the fresh receipt and actual H8C directory to the Lean test sets
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B -I -S -W error -X utf8 -u check_lower.py --package "$RUNNER_TEMP/public-lower" --checked "$RUNNER_TEMP/public-lower"/checked-*.json
+          git diff --exit-code

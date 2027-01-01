@@ -1,14 +1,16 @@
 # Lebesgue convex universal covers
 
-This branch stages a reproducibility archive for the new bounds. The base commit contains the earlier Lean proofs for 499 and 4,854 supporting lines. Those unconditional results concern different witnesses.
+This branch records the computer-assisted bounds
 
-The first check here is a small Lean control for a new integer area calculation, with a square split across two blocks. Passing it does not certify the new polygons or the universal covering bounds. The tagged release will identify the exact proof scope, data and checked commit.
+$$0.83885000000381 < 60445512758990871/2^{56} \leq \Lambda < 0.84407416185983639547.$$
 
-The lower-bound modules include the actual H8C root-box argument and a conditional reduction. The geometric leaf data remain separate proof obligations.
+The [lower proof](Lower850/说明.zh.md) and [upper proof](UpperReview/README.md) use external arithmetic.
+The new Lean modules verify components and explicit conditional statements.
+The [earlier Lean proofs](README.md) are separate, unconditional results.
 
-The two proposed upper bounds have [integer half-planes and an interval proof](Upper218/README.md)
-and [a separate geometry and area verifier](UpperReview/README.md).
-The generated Lean reports check a rational sum and orientation predicates.
-The remaining hypotheses in UpperPlacement include simultaneous placement,
-the real endpoint conditions, outward rounding and the area comparison.
-The two upper-bound jobs keep these checks distinct.
+- [Lower certificate sources](Lower850/README.md) and [two sign-polynomial checks](LowerReview/README.md).
+- [Lower Lean guide](LOWER-LEAN.zh.md) and [remaining assumptions](Lower838850.lean).
+- [Upper tables](Upper218/README.md) and [support transfer checks](UpperPlacement.lean).
+- [Lean area construction](upper-area/README.md) and [real area of the two polygons](UpperCertificate218.lean).
+
+The tagged release and final workflow logs identify the checked revision.

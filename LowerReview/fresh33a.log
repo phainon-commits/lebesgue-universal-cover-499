@@ -1,0 +1,44 @@
+2027-01-01T01:36:54.562+00:00 start 3.12.0
+124 checksums OK
+compiler clang.exe
+engine.dll 407474be9433fab356fb5db455e2f21ac0381143a3cd69f10e5d5e04bcb4291e
+extra.dll 12c6b056ee637ae399dbbd45134fb993fd5bccc608ed026ea8864bfbf0da22f7
+multi.dll 818d8c6db9e4ec47fdb10fb70be306122da250cb1cc59e7b2b1ee9a41ee579a4
+second.dll b08f227325552e2105000e2b0b88ae7bd100739e631dd3374db164d9d09a0699
+2027-01-01T01:37:05.239+00:00 cutoff_exact.py
+2027-01-01T01:37:06.779+00:00 cutoff_exact.py PASS
+2027-01-01T01:37:06.785+00:00 cutoff29.py
+2027-01-01T01:37:08.006+00:00 cutoff29.py PASS
+2027-01-01T01:37:08.006+00:00 lower_all.py
+2027-01-01T01:37:11.436+00:00 lower_all.py PASS
+2027-01-01T01:37:11.442+00:00 review_engine.py
+2027-01-01T01:37:12.156+00:00 review_engine.py PASS
+2027-01-01T01:37:12.156+00:00 review_extra.py
+2027-01-01T01:37:12.858+00:00 review_extra.py PASS
+2027-01-01T01:37:12.859+00:00 frontier_check_test.py
+2027-01-01T01:37:12.928+00:00 frontier_check_test.py PASS
+2027-01-01T01:37:12.928+00:00 frontier_twin_test.py
+2027-01-01T01:37:12.999+00:00 frontier_twin_test.py PASS
+2027-01-01T01:37:12.999+00:00 audit.py traces --fresh
+2027-01-01T01:39:15.961+00:00 audit.py PASS
+2027-01-01T01:39:15.976+00:00 review_multi.py
+2027-01-01T01:39:18.343+00:00 review_multi.py PASS
+2027-01-01T01:39:18.343+00:00 direct_test.py
+2027-01-01T01:39:19.070+00:00 direct_test.py PASS
+2027-01-01T01:39:19.070+00:00 twin.py traces patch 838850
+2027-01-01T01:45:45.781+00:00 twin.py PASS
+2027-01-01T01:45:45.784+00:00 edge.py
+2027-01-01T01:45:49.370+00:00 edge.py PASS
+2027-01-01T01:45:49.370+00:00 edge_negative.py
+2027-01-01T01:46:01.602+00:00 edge_negative.py PASS
+2027-01-01T01:46:01.602+00:00 preflight27.py --self-test
+2027-01-01T01:46:01.670+00:00 preflight27.py PASS
+2027-01-01T01:46:01.671+00:00 preflight27.py --fresh ../lower/result.json
+2027-01-01T01:46:07.519+00:00 preflight27.py PASS
+2027-01-01T01:46:07.519+00:00 frontier_twin.py --source ../lower --audit ../lower/traces --patch ../lower/patch --guard 839083 --level 838850 --replay --report ../lower/result.json
+2027-01-01T01:57:43.313+00:00 frontier_twin.py PASS
+2027-01-01T01:57:43.313+00:00 direct.py --numerator 60445512758990871
+2027-01-01T02:07:53.452+00:00 direct.py PASS
+2027-01-01T02:07:53.452+00:00 negative.py traces patch 838850
+2027-01-01T02:07:57.509+00:00 negative.py PASS
+2027-01-01T02:08:02.016+00:00 PASS 19 steps 1867.45 s checked-20270101T020802013917Z.json

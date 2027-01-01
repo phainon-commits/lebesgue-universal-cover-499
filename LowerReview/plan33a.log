@@ -1,0 +1,64 @@
+{
+  "active_proved": 361026,
+  "audited": {
+    "auto": 101619,
+    "rows": 361026,
+    "selected": 462645
+  },
+  "finished": "2027-01-01T00:59:55.358+00:00",
+  "from_scratch_to_h15": [
+    {
+      "full_prefix_checks_per_group": 7,
+      "prefix_rows_rechecked": 0,
+      "prefix_volume": 0,
+      "through": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "full_prefix_checks_per_group": 3,
+      "prefix_rows_rechecked": 0,
+      "prefix_volume": 0,
+      "through": [
+        11,
+        15
+      ]
+    },
+    {
+      "full_prefix_checks_per_group": 2,
+      "prefix_rows_rechecked": 0,
+      "prefix_volume": 0,
+      "through": [
+        15
+      ]
+    }
+  ],
+  "groups": 55,
+  "inputs": [
+    {
+      "groups": 55,
+      "marker_digest": "08f8f6b2afa09eb8a8ea165595ce54990b918713562e3e7f2b29b70cc4ce0d6b",
+      "sha256": "da1a25ebd932efa1011df5de5354f2db01ab72945d0fc4a57e6dc6f9e80252b8"
+    }
+  ],
+  "missing": [],
+  "pending": 0,
+  "prefix_bytes": 6473782401,
+  "priority": "handoff9",
+  "scan": "8b071e10d128106a09289e8f0b4ee9f2c07957799b97df0f8dfde3b33284c32f",
+  "scope": "planning only, fixed scan and marker summaries",
+  "source": "4710ab523ea8ab4094aa6bc719c42c8062ced14cf4422ed6cfdcb88233bec899",
+  "start": "2027-01-01T00:59:55.356+00:00",
+  "suffix": [],
+  "tool": "655dfef59647f4f7ac509a0a6658e48724f3274f49c2b4d6aa84f4f7eb8941c9",
+  "unreported": {
+    "auto": 0,
+    "rows": 0,
+    "selected": 0
+  }
+}

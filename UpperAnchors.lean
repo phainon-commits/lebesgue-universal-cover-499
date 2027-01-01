@@ -73,14 +73,16 @@ theorem old_data {P : Params} (hh : 0.14241878 ≤ Da P) :
   have hs : Steeper (row oldI).n := by
     constructor <;> norm_num [row, oldI, dot2_apply, w, k] <;> linarith only [root3.1,root3.2]
   refine ⟨hs, offset_mono hh hs ?_⟩
-  norm_num [row, oldI, dot2_apply, w, k] <;> linarith only [root3.1,root3.2]
+  norm_num [row, oldI, dot2_apply, w, k]
+  linarith only [root3.1,root3.2]
 
 theorem new_data {P : Params} (hh : 0.14241878 ≤ Da P) :
     Steeper (row newI).n ∧ (row newI).h ≤ dot2 (row newI).n (apex P 99674199 7311478) := by
   have hs : Steeper (row newI).n := by
     constructor <;> norm_num [row, newI, dot2_apply, w, k] <;> linarith only [root3.1,root3.2]
   refine ⟨hs, offset_mono hh hs ?_⟩
-  norm_num [row, newI, dot2_apply, w, k] <;> linarith only [root3.1,root3.2]
+  norm_num [row, newI, dot2_apply, w, k]
+  linarith only [root3.1,root3.2]
 
 theorem price_upper : ∀ i : Fin 22, price i ≤ 1000000 := by decide +kernel
 
