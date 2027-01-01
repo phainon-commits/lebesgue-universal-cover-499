@@ -39,7 +39,7 @@ def main():
     for name,p,_ in todo[-len(modules):]:
         src = p.read_text('utf8')
         print('CHECK',name,hashlib.sha256(p.read_bytes()).hexdigest(),flush=True)
-        cmd=['lean','-j1','-s65536','-R',str(p.parent),'-o',str(out/(name+'.olean')),str(p)]
+        cmd=['lean','-j1','-s65536','-DwarningAsError=true','-R',str(p.parent),'-o',str(out/(name+'.olean')),str(p)]
         result=subprocess.run(cmd,cwd=ROOT,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
         print(result.stdout,flush=True)
         if result.returncode or 'sorryAx' in result.stdout or 'declaration uses' in result.stdout:

@@ -140,7 +140,8 @@ theorem joint_angles (a b : ℝ) :
   let p := 2 * Real.pi / 15
   obtain ⟨n, hl, hu⟩ := fold_angle (b - a + p / 2) p (by dsimp [p]; positivity)
   have he : p = 2 * (4 * gap 1) - 4 * gap 0 := by
-    norm_num [p, gap] <;> ring
+    norm_num [p, gap]
+    ring
   let γ := a + (n : ℝ) * (4 * gap 0)
   let δ := b - a + (n : ℝ) * p
   have hc : γ + δ = b + ((2 * n : ℤ) : ℝ) * (4 * gap 1) := by
