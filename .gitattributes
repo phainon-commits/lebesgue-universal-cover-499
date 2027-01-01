@@ -1,3 +1,6 @@
 * text=auto eol=lf
 *.lean -text
 data/polygon.json -text
+Upper218/** -text
+UpperReview/** -text
+Lower850/** -text
